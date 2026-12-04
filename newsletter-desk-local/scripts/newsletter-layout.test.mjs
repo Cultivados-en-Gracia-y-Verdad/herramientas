@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildNewsletterSections } from '../public/newsletter-layout.js';
+
+test('newsletter sections map sources, exclude past events, and keep the newest snapshot', () => {
+  const definitions = [
+    { id: 'cover', title: 'Cover', type: 'latest', sourceUrl: '' },
+    { id: 'events', title: 'Events', type: 'events', sourceUrls: ['calendar'] },
+    { id: 'news', title: 'News', type: 'latest', sourceUrl: 'page' },
+    { id: 'radio', title: 'Radio', type: 'latest', sourceUrl: 'root-feed', linkEquals: 'https://example.com/radio/' },
+    { id: 'links', title: 'Links', type: 'links', links: [{ label: 'Contact', url: 'https://example.com/contact' }] }
+  ];
+  const articles = [
+    { id: 'past', itemType: 'event', sourceUrl: 'calendar', publishedAt: '2026-11-01T12:00:00Z' },
+    { id: 'future', itemType: 'event', sourceUrl: 'calendar', publishedAt: '2027-01-01T12:00:00Z' },
+    { id: 'old', itemType: 'webpage', sourceUrl: 'page', collectedAt: '2026-11-01T12:00:00Z' },
+    { id: 'new', itemType: 'webpage', sourceUrl: 'page', collectedAt: '2026-12-01T12:00:00Z' },
+    { id: 'other', itemType: 'article', sourceUrl: 'root-feed', link: 'https://example.com/contact/', publishedAt: '2026-12-02T12:00:00Z' },
+    { id: 'radio', itemType: 'article', sourceUrl: 'root-feed', link: 'https://example.com/radio/', publishedAt: '2026-11-30T12:00:00Z' }
+  ];
+  const sections = buildNewsletterSections(articles, definitions, new Date('2026-12-03T12:00:00Z'));
+  assert.deepEqual(sections[0].entries, []);
+  assert.deepEqual(sections[1].entries.map(item => item.id), ['future']);
+  assert.deepEqual(sections[2].entries.map(item => item.id), ['new']);
+  assert.deepEqual(sections[3].entries.map(item => item.id), ['radio']);
+  assert.equal(sections[4].entries[0].link, 'https://example.com/contact');
+});

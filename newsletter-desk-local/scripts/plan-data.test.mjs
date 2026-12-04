@@ -33,16 +33,17 @@ test('local server serves app assets and does not expose project files', async (
   const directory = await mkdtemp(join(tmpdir(), 'newsletter-desk-server-'));
   const server = makeServer({
     dataFile: join(directory, 'collection.json'),
+    sourceConfigFile: join(directory, 'source-config.json'),
     fetchImpl: async () => new Response('<rss><channel><item><title>Collected story</title><link>https://example.com/story</link><guid>one</guid></item></channel></rss>', { status: 200 })
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   try {
     const origin = `http://127.0.0.1:${server.address().port}`;
-    for (const route of ['/', '/styles.css', '/app.js', '/plan-data.js']) {
+    for (const route of ['/', '/styles.css', '/app.js', '/newsletter-draft.js', '/newsletter-layout.js', '/plan-data.js', '/assets/newsletter-youth-banner.png']) {
       const response = await fetch(origin + route);
       assert.equal(response.status, 200, route);
-      assert.ok((await response.text()).length > 100, route);
+      assert.ok((await response.arrayBuffer()).byteLength > 100, route);
     }
     assert.equal((await fetch(origin + '/package.json')).status, 404);
     assert.equal((await fetch(origin + '/.env')).status, 404);
@@ -50,6 +51,9 @@ test('local server serves app assets and does not expose project files', async (
     const collection = await fetch(origin + '/api/collection');
     assert.equal(collection.status, 200);
     assert.deepEqual(await collection.json(), { schemaVersion: 1, articles: [], collectionRuns: [] });
+    const sourceConfig = await fetch(origin + '/api/source-config');
+    assert.equal(sourceConfig.status, 200);
+    assert.deepEqual(await sourceConfig.json(), { sources: [], openItems: [] });
     const collected = await fetch(origin + '/api/collect', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

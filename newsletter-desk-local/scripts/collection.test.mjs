@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { collectFeeds, createStore, parseCalendar, parseFeed } from './collection.mjs';
+import { collectFeeds, createStore, parseCalendar, parseFeed, parseWebPage } from './collection.mjs';
 
 const source = { name: 'Example feed', url: 'https://example.com/feed.xml' };
 const rss = `<?xml version="1.0"?><rss version="2.0"><channel><title>Example</title>
@@ -65,6 +65,7 @@ test('collection persists articles, records errors, and does not add duplicates'
 
 test('non-feed content is rejected explicitly', () => {
   assert.throws(() => parseFeed('<html><title>Website</title></html>', source), /not an RSS or Atom feed/);
+  assert.deepEqual(parseFeed('<rss><channel><title>Empty but valid</title></channel></rss>', source), []);
 });
 
 test('iCalendar events are collected from webcal URLs and deduplicated', async () => {
@@ -89,4 +90,27 @@ test('iCalendar events are collected from webcal URLs and deduplicated', async (
   assert.equal(first.run.added, 1);
   assert.equal(second.run.added, 0);
   assert.equal(second.articles.length, 1);
+  assert.deepEqual(parseCalendar('BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n', calendar), []);
+});
+
+test('webpage snapshots retain useful text and only add when content changes', async () => {
+  const website = { name: 'Progress', url: 'https://example.com/progress/', type: 'Website' };
+  const firstHtml = '<!doctype html><html><head><title>Progress report</title><meta name="description" content="Current project progress."></head><body><main><h1>Progress</h1><p>Chapter one is complete.</p></main></body></html>';
+  const secondHtml = firstHtml.replace('Chapter one', 'Chapter two');
+  const [page] = parseWebPage(firstHtml, website);
+  assert.equal(page.title, 'Progress report');
+  assert.match(page.summary, /Current project progress/);
+  assert.match(page.summary, /Chapter one is complete/);
+  assert.equal(page.itemType, 'webpage');
+
+  const directory = await mkdtemp(join(tmpdir(), 'newsletter-webpage-'));
+  const store = createStore(join(directory, 'collection.json'));
+  let html = firstHtml;
+  const fetchImpl = async () => new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
+  assert.equal((await collectFeeds([website], { store, fetchImpl })).run.added, 1);
+  assert.equal((await collectFeeds([website], { store, fetchImpl })).run.added, 0);
+  html = secondHtml;
+  const changed = await collectFeeds([website], { store, fetchImpl });
+  assert.equal(changed.run.added, 1);
+  assert.equal(changed.articles.length, 2);
 });

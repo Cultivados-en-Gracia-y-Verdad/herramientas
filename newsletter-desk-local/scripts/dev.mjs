@@ -10,10 +10,14 @@ const assets = new Map([
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
-  ['/plan-data.js', ['plan-data.js', 'text/javascript; charset=utf-8']]
+  ['/newsletter-draft.js', ['newsletter-draft.js', 'text/javascript; charset=utf-8']],
+  ['/newsletter-layout.js', ['newsletter-layout.js', 'text/javascript; charset=utf-8']],
+  ['/plan-data.js', ['plan-data.js', 'text/javascript; charset=utf-8']],
+  ['/assets/newsletter-youth-banner.png', ['assets/newsletter-youth-banner.png', 'image/png']]
 ]);
 
 const defaultDataFile = fileURLToPath(new URL('../data/newsletter-desk.json', import.meta.url));
+const defaultSourceConfigFile = fileURLToPath(new URL('../data/source-config.json', import.meta.url));
 
 function sendJson(res, status, value) {
   const body = Buffer.from(JSON.stringify(value));
@@ -41,8 +45,8 @@ function collectionSources(value) {
     if (!source || typeof source.name !== 'string' || !source.name.trim() || typeof source.url !== 'string') {
       throw new Error('Every feed needs a name and URL.');
     }
-    const type = source.type === 'Calendar feed' ? 'Calendar feed' : source.type === 'RSS feed' ? 'RSS feed' : null;
-    if (!type) throw new Error('Sources must be RSS or calendar feeds.');
+    const type = ['RSS feed', 'Calendar feed', 'Website'].includes(source.type) ? source.type : null;
+    if (!type) throw new Error('Sources must be RSS feeds, calendar feeds, or websites.');
     const url = new URL(source.url);
     const protocols = type === 'Calendar feed' ? ['http:', 'https:', 'webcal:'] : ['http:', 'https:'];
     if (!protocols.includes(url.protocol)) throw new Error(type === 'Calendar feed' ? 'Calendar URLs must use webcal, http, or https.' : 'Feed URLs must use http or https.');
@@ -50,7 +54,18 @@ function collectionSources(value) {
   });
 }
 
-export function makeServer({ dataFile = defaultDataFile, fetchImpl = fetch } = {}) {
+async function readSourceConfig(file) {
+  try {
+    const value = JSON.parse(await readFile(file, 'utf8'));
+    if (!value || !Array.isArray(value.sources) || !Array.isArray(value.openItems)) throw new Error('Invalid source configuration.');
+    return value;
+  } catch (error) {
+    if (error.code === 'ENOENT') return { sources: [], openItems: [] };
+    throw error;
+  }
+}
+
+export function makeServer({ dataFile = defaultDataFile, sourceConfigFile = defaultSourceConfigFile, fetchImpl = fetch } = {}) {
   const store = createStore(dataFile);
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -60,6 +75,11 @@ export function makeServer({ dataFile = defaultDataFile, fetchImpl = fetch } = {
     catch { res.writeHead(400); res.end('Bad request'); return; }
     if (pathname === '/api/collection' && req.method === 'GET') {
       try { sendJson(res, 200, await store.read()); }
+      catch (error) { sendJson(res, 500, { error: error.message }); }
+      return;
+    }
+    if (pathname === '/api/source-config' && req.method === 'GET') {
+      try { sendJson(res, 200, await readSourceConfig(sourceConfigFile)); }
       catch (error) { sendJson(res, 500, { error: error.message }); }
       return;
     }

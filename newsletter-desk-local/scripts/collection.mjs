@@ -6,9 +6,14 @@ const EMPTY_STORE = { schemaVersion: 1, articles: [], collectionRuns: [] };
 const MAX_FEED_BYTES = 5 * 1024 * 1024;
 
 function decodeXml(value = '') {
-  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+  const named = {
+    amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+    aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ',
+    Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ',
+    ndash: '–', mdash: '—', hellip: '…', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', copy: '©'
+  };
   return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (match, entity) => {
-    if (entity[0] !== '#') return named[entity.toLowerCase()] ?? match;
+    if (entity[0] !== '#') return named[entity] ?? named[entity.toLowerCase()] ?? match;
     const code = entity[1].toLowerCase() === 'x' ? Number.parseInt(entity.slice(2), 16) : Number.parseInt(entity.slice(1), 10);
     return Number.isInteger(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
   });
@@ -56,7 +61,6 @@ function isoDate(value) {
 export function parseFeed(xml, source) {
   if (typeof xml !== 'string' || !/<(?:rss|feed|rdf:RDF)\b/i.test(xml)) throw new Error('Response is not an RSS or Atom feed.');
   const blocks = [...xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(match => match[2]);
-  if (!blocks.length) throw new Error('Feed contains no article entries.');
   return blocks.map(block => {
     const title = plainText(tag(block, ['title'])) || 'Untitled item';
     const link = safeHttpUrl(entryLink(block), source.url);
@@ -108,7 +112,6 @@ export function parseCalendar(ical, source) {
   if (typeof ical !== 'string' || !/BEGIN:VCALENDAR/i.test(ical)) throw new Error('Response is not an iCalendar feed.');
   const unfolded = ical.replace(/\r?\n[ \t]/g, '');
   const events = [...unfolded.matchAll(/BEGIN:VEVENT\r?\n([\s\S]*?)\r?\nEND:VEVENT/gi)].map(match => match[1]);
-  if (!events.length) throw new Error('Calendar contains no events.');
   return events.map(block => {
     const title = calendarText(calendarProperty(block, 'SUMMARY').value) || 'Untitled event';
     const uid = calendarText(calendarProperty(block, 'UID').value);
@@ -132,6 +135,49 @@ export function parseCalendar(ical, source) {
       reviewState: 'unreviewed'
     };
   });
+}
+
+function htmlAttribute(tagValue, name) {
+  const quoted = tagValue.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, 'i'));
+  if (quoted) return decodeXml(quoted[2].trim());
+  return decodeXml(tagValue.match(new RegExp(`\\b${name}\\s*=\\s*([^\\s>]+)`, 'i'))?.[1] ?? '');
+}
+
+function htmlMeta(html, names) {
+  for (const tagValue of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    const key = htmlAttribute(tagValue, 'name') || htmlAttribute(tagValue, 'property');
+    if (names.includes(key.toLowerCase())) return htmlAttribute(tagValue, 'content');
+  }
+  return '';
+}
+
+export function parseWebPage(html, source) {
+  if (typeof html !== 'string' || !/<(?:html|body|main)\b/i.test(html)) throw new Error('Response is not an HTML webpage.');
+  const cleaned = html
+    .replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<!--([\s\S]*?)-->/g, ' ');
+  const title = htmlMeta(cleaned, ['og:title', 'twitter:title']) || plainText(tag(cleaned, ['title'])) || source.name;
+  const description = htmlMeta(cleaned, ['description', 'og:description', 'twitter:description']);
+  const main = cleaned.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]
+    || cleaned.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1]
+    || cleaned;
+  const content = plainText(main);
+  if (!content) throw new Error('Webpage contains no readable text.');
+  const excerpt = content.slice(0, 3000);
+  const summary = [description, excerpt && excerpt !== description ? excerpt : ''].filter(Boolean).join('\n\n').slice(0, 4000);
+  const contentHash = createHash('sha256').update(content).digest('hex');
+  const id = createHash('sha256').update(`${source.url}\n${contentHash}`).digest('hex');
+  return [{
+    id,
+    sourceName: source.name,
+    sourceUrl: source.url,
+    title,
+    link: source.url,
+    publishedAt: null,
+    summary,
+    itemType: 'webpage',
+    reviewState: 'unreviewed'
+  }];
 }
 
 export function createStore(file) {
@@ -178,7 +224,11 @@ export async function collectFeeds(sources, { store, fetchImpl = fetch, now = ()
       if (declaredLength > MAX_FEED_BYTES) throw new Error('Feed is larger than 5 MB.');
       const xml = await response.text();
       if (Buffer.byteLength(xml) > MAX_FEED_BYTES) throw new Error('Feed is larger than 5 MB.');
-      const articles = source.type === 'Calendar feed' ? parseCalendar(xml, source) : parseFeed(xml, source);
+      const articles = source.type === 'Calendar feed'
+        ? parseCalendar(xml, source)
+        : source.type === 'Website'
+          ? parseWebPage(xml, source)
+          : parseFeed(xml, source);
       result.found = articles.length;
       for (const article of articles) {
         if (known.has(article.id)) continue;

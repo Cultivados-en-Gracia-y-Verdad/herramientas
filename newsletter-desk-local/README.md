@@ -34,17 +34,30 @@ Current official references:
 ## What works today
 
 - Manage planned sources, with names, URLs, types, and topics.
-- Collect RSS, Atom, and public iCalendar feeds on demand into a local JSON store.
+- Collect RSS, Atom, public iCalendar feeds, and selected public webpages on demand into a local JSON store.
 - Accept Apple Calendar `webcal://` links as calendar sources.
-- Keep source attribution, dates, collection errors, and deduplicated article or event records.
-- Write email and WhatsApp drafts, preview them, and copy text.
-- Build a placeholder outline from source names and links.
+- Keep source attribution, dates, collection errors, deduplicated article/event records, and change-detected webpage snapshots.
+- Build a designed, section-based PDF preview from mapped sources, with original links and past events excluded.
+- Write or revise the editor’s note, inspect missing-feed warnings, and print or save the edition as PDF.
+- Add an optional editor-note placeholder without mixing it with source content.
 - Record schedule preferences, delivery options, and unresolved requirements.
 - Save in browser storage; export and import the plan as JSON.
 
-This is an early working app. Collection is manual and supports sources explicitly marked `RSS feed` or `Calendar feed`; it does not discover feeds from ordinary websites. Calendar sources may use `webcal://`, `http://`, or `https://`. It does not yet select items for an issue, summarize with AI, run a background schedule, manage subscribers, send email, or post to WhatsApp. No API keys are needed for the current version.
+This is an early working app. Collection is manual and supports sources explicitly marked `RSS feed`, `Calendar feed`, or `Website`; it does not discover feeds automatically. Calendar sources may use `webcal://`, `http://`, or `https://`. Website sources create a new snapshot only when their readable page content changes. PDF preview and browser-based Save as PDF work locally. The app does not yet run the monthly schedule or send the PDF by email. No API keys are needed for the current version.
 
 Collected articles and the latest 50 collection runs are stored in `data/newsletter-desk.json`. The `data/` directory is ignored by Git. Plan import/export remains schema version 1 and intentionally does not include collected content.
+
+This installation’s requested source list and unresolved connections are stored locally in ignored file `data/source-config.json`. On first load of each configuration version, those sources are merged into the browser plan without replacing existing plan data.
+
+The current section sources use the publishers' real feeds where available:
+
+- Mensajeros: `https://discipuladocgv.org/mensajeros/index.xml`
+- Progreso de La Palabra Fiel: `https://lapalabrafiel.org/progreso/index.xml`
+- Cursos CGV: `https://discipuladocgv.org/courses/index.xml`
+- Radio CGV: the Radio entry from `https://discipuladocgv.org/index.xml`
+- Events: the configured Google and iCloud iCalendar feeds
+
+Mensajeros currently publishes entries. The LPF-progress and Courses feeds are valid but currently empty. A healthy empty feed is reported as connected with zero items, rather than as a collection failure. The monthly front-page article will be published on the CGV website; its dedicated RSS feed or public page URL still needs to be connected.
 
 ## Project layout
 
@@ -53,11 +66,15 @@ Collected articles and the latest 50 collection runs are stored in `data/newslet
 | `public/index.html` | Workspace markup and views |
 | `public/styles.css` | Responsive visual design |
 | `public/app.js` | Navigation, editing, source management, import/export |
+| `public/newsletter-draft.js` | Mapped-edition metadata and migration of the retired generic draft format |
+| `public/newsletter-layout.js` | Maps collected source records into designed PDF sections |
 | `public/plan-data.js` | Portable plan validation |
 | `scripts/dev.mjs` | Dependency-free local HTTP server |
-| `scripts/collection.mjs` | RSS/Atom/iCalendar parsing, deduplication, and local persistence |
+| `scripts/collection.mjs` | RSS/Atom/iCalendar/webpage parsing, deduplication, and local persistence |
 | `scripts/plan-data.test.mjs` | Migration and local-server checks |
 | `scripts/collection.test.mjs` | Feed parsing, errors, persistence, and duplicate checks |
+| `scripts/newsletter-draft.test.mjs` | Mapped-edition metadata and legacy-draft migration checks |
+| `scripts/newsletter-layout.test.mjs` | Section mapping, missing feeds, and event-window checks |
 | `CONTINUE_WITH_CODEX.md` | Current status and suggested next steps |
 | `AGENTS.md` | Project guidance for coding agents |
 
@@ -68,7 +85,7 @@ npm run check
 npm test
 ```
 
-The automated checks cover JavaScript syntax, compatibility with the hosted plan export, rejection of invalid imports, RSS/Atom/iCalendar parsing, `webcal` fetching, attribution, persistence, duplicate detection, collection errors, and the local HTTP API. Verify the responsive layout and click through the workflow in a browser after interface changes.
+The automated checks cover JavaScript syntax, compatibility with the hosted plan export, rejection of invalid imports, RSS/Atom/iCalendar/webpage parsing, `webcal` fetching, attribution, persistence, duplicate detection, webpage change detection, collection errors, and the local HTTP API. Verify the responsive layout and click through the workflow in a browser after interface changes.
 
 ## Privacy and future integrations
 
@@ -76,9 +93,6 @@ The current app stores edits in browser storage. Keep exported backups. Clearing
 
 When adding integrations, store credentials in server-side environment variables, not frontend JavaScript or exported plans. Preserve explicit review and delivery status, source attribution, and duplicate-send protection.
 
-WhatsApp guidance in the app was checked against Meta's documentation on November 23, 2026. The documented Groups API requires an Official Business Account and eligible Cloud API number, uses API-created invite-only groups, and has a maximum of eight participants. Recheck before implementation:
-
-- https://developers.facebook.com/documentation/business-messaging/whatsapp/groups
-- https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/get-started
+The intended delivery route is one monthly PDF attachment sent by email. Configure the recipient, provider, authenticated sender, schedule, review gate, delivery log, and duplicate-send protection before activating automatic delivery.
 
 This local project is independent of Sites hosting and contains no hosting credentials or linked deployment configuration.
