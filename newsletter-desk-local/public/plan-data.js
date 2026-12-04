@@ -31,7 +31,8 @@ export function parsePlan(text) {
       name: source.name,
       url: url.href,
       type,
-      topic: typeof source.topic === 'string' ? source.topic : ''
+      topic: typeof source.topic === 'string' ? source.topic : '',
+      ...(source.followItemImages === true ? { followItemImages: true } : {})
     };
   });
   if (value.checks.some(check => !Number.isInteger(check) || check < 0 || check > 4)) {

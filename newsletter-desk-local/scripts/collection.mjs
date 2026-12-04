@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 
 const EMPTY_STORE = { schemaVersion: 1, articles: [], collectionRuns: [] };
 const MAX_FEED_BYTES = 5 * 1024 * 1024;
+const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 
 function decodeXml(value = '') {
   const named = {
@@ -42,6 +43,21 @@ function entryLink(block) {
   return plainText(tag(block, ['link']));
 }
 
+function entryImage(block, base) {
+  for (const match of block.matchAll(/<(media:content|media:thumbnail|enclosure)\b([^>]*)>/gi)) {
+    const attributes = match[2];
+    const url = attributes.match(/\b(?:url|href)\s*=\s*["']([^"']+)["']/i)?.[1];
+    const type = attributes.match(/\btype\s*=\s*["']([^"']+)["']/i)?.[1] || '';
+    if (url && (match[1].toLowerCase() !== 'enclosure' || !type || type.toLowerCase().startsWith('image/'))) {
+      const safe = safeHttpUrl(decodeXml(url), base);
+      if (safe) return safe;
+    }
+  }
+  const html = tag(block, ['description', 'summary', 'content:encoded', 'content']);
+  const image = html.match(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+  return safeHttpUrl(decodeXml(image || ''), base);
+}
+
 function safeHttpUrl(value, base) {
   if (!value) return '';
   try {
@@ -67,6 +83,7 @@ export function parseFeed(xml, source) {
     const guid = plainText(tag(block, ['guid', 'id']));
     const publishedAt = isoDate(tag(block, ['pubDate', 'published', 'updated', 'dc:date']));
     const summary = plainText(tag(block, ['description', 'summary', 'content:encoded', 'content'])).slice(0, 2000);
+    const imageUrl = entryImage(block, source.url);
     const identity = guid || link || `${title}\n${publishedAt ?? ''}`;
     const id = createHash('sha256').update(`${source.url}\n${identity}`).digest('hex');
     return {
@@ -77,6 +94,7 @@ export function parseFeed(xml, source) {
       link,
       publishedAt,
       summary,
+      imageUrl,
       reviewState: 'unreviewed'
     };
   });
@@ -151,6 +169,31 @@ function htmlMeta(html, names) {
   return '';
 }
 
+function normalizedHostname(value) {
+  try { return new URL(value).hostname.toLowerCase().replace(/^www\./, ''); }
+  catch { return ''; }
+}
+
+async function enrichItemImages(articles, source, fetchImpl) {
+  const sourceHost = normalizedHostname(source.url);
+  for (const article of articles) {
+    if (article.imageUrl || !article.link || normalizedHostname(article.link) !== sourceHost) continue;
+    try {
+      const response = await fetchImpl(article.link, {
+        headers: { Accept: 'text/html, application/xhtml+xml;q=0.9' },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15_000)
+      });
+      if (!response.ok) continue;
+      const declaredLength = Number(response.headers?.get?.('content-length'));
+      if (declaredLength > MAX_PAGE_BYTES) continue;
+      const html = await response.text();
+      if (Buffer.byteLength(html) > MAX_PAGE_BYTES) continue;
+      article.imageUrl = safeHttpUrl(htmlMeta(html, ['og:image', 'twitter:image']), article.link);
+    } catch {}
+  }
+}
+
 export function parseWebPage(html, source) {
   if (typeof html !== 'string' || !/<(?:html|body|main)\b/i.test(html)) throw new Error('Response is not an HTML webpage.');
   const cleaned = html
@@ -205,13 +248,13 @@ export function createStore(file) {
 
 export async function collectFeeds(sources, { store, fetchImpl = fetch, now = () => new Date() }) {
   const data = await store.read();
-  const known = new Set(data.articles.map(article => article.id));
+  const known = new Map(data.articles.map(article => [article.id, article]));
   const startedAt = now().toISOString();
   const results = [];
   let added = 0;
 
   for (const source of sources) {
-    const result = { sourceName: source.name, sourceUrl: source.url, status: 'failed', found: 0, added: 0, error: null };
+    const result = { sourceName: source.name, sourceUrl: source.url, status: 'failed', found: 0, added: 0, updated: 0, error: null };
     try {
       const fetchUrl = source.url.replace(/^webcal:/i, 'https:');
       const response = await fetchImpl(fetchUrl, {
@@ -229,11 +272,22 @@ export async function collectFeeds(sources, { store, fetchImpl = fetch, now = ()
         : source.type === 'Website'
           ? parseWebPage(xml, source)
           : parseFeed(xml, source);
+      if (source.followItemImages) {
+        const missingImages = articles.filter(article => !known.get(article.id)?.imageUrl);
+        await enrichItemImages(missingImages, source, fetchImpl);
+      }
       result.found = articles.length;
       for (const article of articles) {
-        if (known.has(article.id)) continue;
-        known.add(article.id);
+        const existing = known.get(article.id);
+        if (existing) {
+          if (!existing.imageUrl && article.imageUrl) {
+            existing.imageUrl = article.imageUrl;
+            result.updated += 1;
+          }
+          continue;
+        }
         data.articles.push({ ...article, collectedAt: now().toISOString() });
+        known.set(article.id, data.articles.at(-1));
         result.added += 1;
         added += 1;
       }

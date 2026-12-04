@@ -57,7 +57,9 @@ The current section sources use the publishers' real feeds where available:
 - Radio CGV: the Radio entry from `https://discipuladocgv.org/index.xml`
 - Events: the configured Google and iCloud iCalendar feeds
 
-Mensajeros currently publishes entries. The LPF-progress and Courses feeds are valid but currently empty. A healthy empty feed is reported as connected with zero items, rather than as a collection failure. The monthly front-page article will be published on the CGV website; its dedicated RSS feed or public page URL still needs to be connected.
+Mensajeros currently publishes entries, including an all-profiles feed and optional per-profile feeds. LPF Progress now publishes a summary entry. The Courses feed is valid but currently empty. A healthy empty feed is reported as connected with zero items, rather than as a collection failure. The monthly front-page article will be published on the CGV website; its dedicated RSS feed or public page URL still needs to be connected.
+
+The public CGV calendar RSS is valid, but its RSS publication dates describe feed updates while the actual event dates are embedded in descriptions. Newsletter Desk therefore continues using the linked iCalendar source for event ordering and future-event filtering.
 
 ## Project layout
 

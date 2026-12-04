@@ -25,3 +25,17 @@ test('newsletter sections map sources, exclude past events, and keep the newest 
   assert.deepEqual(sections[3].entries.map(item => item.id), ['radio']);
   assert.equal(sections[4].entries[0].link, 'https://example.com/contact');
 });
+
+test('monthly profile section lists each person once and features one deterministically', () => {
+  const definitions = [{ id: 'messengers', title: 'Mensajeros', type: 'monthly-feature-list', sourceUrl: 'profiles' }];
+  const articles = [
+    { id: 'ana-old', sourceUrl: 'profiles', title: 'Ana', link: 'https://example.com/ana', collectedAt: '2026-10-01T00:00:00Z' },
+    { id: 'ana-new', sourceUrl: 'profiles', title: 'Ana', link: 'https://example.com/ana', collectedAt: '2026-12-01T00:00:00Z', imageUrl: 'https://example.com/ana.jpg' },
+    { id: 'beto', sourceUrl: 'profiles', title: 'Beto', link: 'https://example.com/beto', collectedAt: '2026-11-01T00:00:00Z' }
+  ];
+  const [section] = buildNewsletterSections(articles, definitions, new Date('2026-12-04T12:00:00Z'));
+  assert.equal(section.entries.length, 2);
+  assert.equal(section.entries.filter(item => item.featured).length, 1);
+  assert.equal(section.entries[0].featured, true);
+  assert.equal(section.entries.find(item => item.title === 'Ana').id, 'ana-new');
+});

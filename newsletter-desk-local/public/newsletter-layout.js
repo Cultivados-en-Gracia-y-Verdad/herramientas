@@ -2,6 +2,16 @@ function newest(items) {
   return [...items].sort((a, b) => (b.collectedAt || b.publishedAt || '').localeCompare(a.collectedAt || a.publishedAt || ''))[0];
 }
 
+function newestProfiles(items) {
+  const profiles = new Map();
+  for (const item of items) {
+    const key = item.link || item.title;
+    const current = profiles.get(key);
+    if (!current || (item.collectedAt || item.publishedAt || '') > (current.collectedAt || current.publishedAt || '')) profiles.set(key, item);
+  }
+  return [...profiles.values()].sort((a, b) => String(a.title).localeCompare(String(b.title), 'es'));
+}
+
 export function buildNewsletterSections(articles, definitions, now = new Date()) {
   const startToday = new Date(now);
   startToday.setHours(0, 0, 0, 0);
@@ -15,6 +25,13 @@ export function buildNewsletterSections(articles, definitions, now = new Date())
         .filter(item => !item.publishedAt || new Date(item.publishedAt) >= startToday)
         .sort((a, b) => (a.publishedAt || '').localeCompare(b.publishedAt || ''))
         .slice(0, 8);
+    } else if (definition.type === 'monthly-feature-list' && definition.sourceUrl) {
+      const profiles = newestProfiles(articles.filter(article => article.sourceUrl === definition.sourceUrl));
+      if (profiles.length) {
+        const featureIndex = (now.getFullYear() * 12 + now.getMonth()) % profiles.length;
+        entries = profiles.map((profile, index) => ({ ...profile, featured: index === featureIndex, compact: index !== featureIndex }))
+          .sort((a, b) => Number(b.featured) - Number(a.featured) || String(a.title).localeCompare(String(b.title), 'es'));
+      }
     } else if (definition.type === 'latest' && definition.sourceUrl) {
       const item = newest(articles.filter(article => article.sourceUrl === definition.sourceUrl)
         .filter(article => !definition.linkEquals || article.link === definition.linkEquals)

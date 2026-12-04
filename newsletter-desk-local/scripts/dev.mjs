@@ -50,7 +50,7 @@ function collectionSources(value) {
     const url = new URL(source.url);
     const protocols = type === 'Calendar feed' ? ['http:', 'https:', 'webcal:'] : ['http:', 'https:'];
     if (!protocols.includes(url.protocol)) throw new Error(type === 'Calendar feed' ? 'Calendar URLs must use webcal, http, or https.' : 'Feed URLs must use http or https.');
-    return { name: source.name.trim().slice(0, 150), url: url.href, type };
+    return { name: source.name.trim().slice(0, 150), url: url.href, type, followItemImages: source.followItemImages === true };
   });
 }
 

@@ -38,6 +38,28 @@ test('RSS and Atom entries retain attribution while removing markup', () => {
   assert.equal(entry.summary, 'News & context');
 });
 
+test('RSS images are read from media fields and same-site profile metadata can fill missing images', async () => {
+  const mediaRss = `<rss><channel><item><title>With image</title><link>https://example.com/profile</link><guid>media</guid><media:content url="https://example.com/photo.jpg" type="image/jpeg" /></item></channel></rss>`;
+  assert.equal(parseFeed(mediaRss, source)[0].imageUrl, 'https://example.com/photo.jpg');
+
+  const profileSource = { ...source, type: 'RSS feed', followItemImages: true };
+  const profileRss = `<rss><channel><item><title>Profile</title><link>https://example.com/profile</link><guid>profile</guid></item></channel></rss>`;
+  const profileHtml = '<html><head><meta property="og:image" content="/images/profile.jpg"></head><body></body></html>';
+  const directory = await mkdtemp(join(tmpdir(), 'newsletter-images-'));
+  const store = createStore(join(directory, 'collection.json'));
+  const fetchImpl = async url => new Response(url === profileSource.url ? profileRss : profileHtml, { status: 200 });
+  const first = await collectFeeds([profileSource], { store, fetchImpl });
+  assert.equal(first.articles[0].imageUrl, 'https://example.com/images/profile.jpg');
+  assert.equal(first.run.results[0].added, 1);
+  const saved = await store.read();
+  delete saved.articles[0].imageUrl;
+  await store.write(saved);
+  const second = await collectFeeds([profileSource], { store, fetchImpl });
+  assert.equal(second.run.results[0].added, 0);
+  assert.equal(second.run.results[0].updated, 1);
+  assert.equal(second.articles[0].imageUrl, 'https://example.com/images/profile.jpg');
+});
+
 test('collection persists articles, records errors, and does not add duplicates', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'newsletter-desk-'));
   const file = join(directory, 'collection.json');
