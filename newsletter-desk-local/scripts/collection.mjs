@@ -169,6 +169,15 @@ function htmlMeta(html, names) {
   return '';
 }
 
+function htmlMetaValues(html, names) {
+  const values = [];
+  for (const tagValue of html.match(/<meta\b[^>]*>/gi) ?? []) {
+    const key = htmlAttribute(tagValue, 'name') || htmlAttribute(tagValue, 'property');
+    if (names.includes(key.toLowerCase())) values.push(htmlAttribute(tagValue, 'content'));
+  }
+  return values.filter(Boolean);
+}
+
 function normalizedHostname(value) {
   try { return new URL(value).hostname.toLowerCase().replace(/^www\./, ''); }
   catch { return ''; }
@@ -189,7 +198,9 @@ async function enrichItemImages(articles, source, fetchImpl) {
       if (declaredLength > MAX_PAGE_BYTES) continue;
       const html = await response.text();
       if (Buffer.byteLength(html) > MAX_PAGE_BYTES) continue;
-      article.imageUrl = safeHttpUrl(htmlMeta(html, ['og:image', 'twitter:image']), article.link);
+      const candidates = htmlMetaValues(html, ['og:image', 'twitter:image']);
+      const preferred = candidates.find(value => !/\/cgv-logo(?:-small)?\.[a-z]+(?:[?#]|$)/i.test(value)) || candidates[0];
+      article.imageUrl = safeHttpUrl(preferred, article.link);
     } catch {}
   }
 }
@@ -280,10 +291,18 @@ export async function collectFeeds(sources, { store, fetchImpl = fetch, now = ()
       for (const article of articles) {
         const existing = known.get(article.id);
         if (existing) {
+          let changed = false;
+          for (const field of ['sourceName', 'title', 'link', 'publishedAt', 'dateLabel', 'summary', 'itemType']) {
+            if (article[field] !== undefined && existing[field] !== article[field]) {
+              existing[field] = article[field];
+              changed = true;
+            }
+          }
           if (!existing.imageUrl && article.imageUrl) {
             existing.imageUrl = article.imageUrl;
-            result.updated += 1;
+            changed = true;
           }
+          if (changed) result.updated += 1;
           continue;
         }
         data.articles.push({ ...article, collectedAt: now().toISOString() });

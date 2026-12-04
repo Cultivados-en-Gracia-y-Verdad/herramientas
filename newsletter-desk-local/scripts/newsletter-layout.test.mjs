@@ -27,7 +27,14 @@ test('newsletter sections map sources, exclude past events, and keep the newest 
 });
 
 test('monthly profile section lists each person once and features one deterministically', () => {
-  const definitions = [{ id: 'messengers', title: 'Mensajeros', type: 'monthly-feature-list', sourceUrl: 'profiles' }];
+  const definitions = [{
+    id: 'messengers',
+    title: 'Mensajeros',
+    type: 'monthly-feature-list',
+    sourceUrl: 'profiles',
+    imageOverrides: { 'https://example.com/ana': 'https://example.com/ana-feature.jpg' },
+    imagePositions: { 'https://example.com/ana': '80% 30%' }
+  }];
   const articles = [
     { id: 'ana-old', sourceUrl: 'profiles', title: 'Ana', link: 'https://example.com/ana', collectedAt: '2026-10-01T00:00:00Z' },
     { id: 'ana-new', sourceUrl: 'profiles', title: 'Ana', link: 'https://example.com/ana', collectedAt: '2026-12-01T00:00:00Z', imageUrl: 'https://example.com/ana.jpg' },
@@ -37,5 +44,8 @@ test('monthly profile section lists each person once and features one determinis
   assert.equal(section.entries.length, 2);
   assert.equal(section.entries.filter(item => item.featured).length, 1);
   assert.equal(section.entries[0].featured, true);
-  assert.equal(section.entries.find(item => item.title === 'Ana').id, 'ana-new');
+  const ana = section.entries.find(item => item.title === 'Ana');
+  assert.equal(ana.id, 'ana-new');
+  assert.equal(ana.imageUrl, 'https://example.com/ana-feature.jpg');
+  assert.equal(ana.imagePosition, '80% 30%');
 });

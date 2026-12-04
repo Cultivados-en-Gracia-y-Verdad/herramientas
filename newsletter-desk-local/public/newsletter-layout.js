@@ -29,7 +29,13 @@ export function buildNewsletterSections(articles, definitions, now = new Date())
       const profiles = newestProfiles(articles.filter(article => article.sourceUrl === definition.sourceUrl));
       if (profiles.length) {
         const featureIndex = (now.getFullYear() * 12 + now.getMonth()) % profiles.length;
-        entries = profiles.map((profile, index) => ({ ...profile, featured: index === featureIndex, compact: index !== featureIndex }))
+        entries = profiles.map((profile, index) => ({
+          ...profile,
+          imageUrl: definition.imageOverrides?.[profile.link] || profile.imageUrl,
+          imagePosition: definition.imagePositions?.[profile.link] || 'center center',
+          featured: index === featureIndex,
+          compact: index !== featureIndex
+        }))
           .sort((a, b) => Number(b.featured) - Number(a.featured) || String(a.title).localeCompare(String(b.title), 'es'));
       }
     } else if (definition.type === 'latest' && definition.sourceUrl) {

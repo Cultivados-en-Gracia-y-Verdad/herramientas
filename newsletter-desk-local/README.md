@@ -52,12 +52,13 @@ This installation’s requested source list and unresolved connections are store
 The current section sources use the publishers' real feeds where available:
 
 - Mensajeros: `https://discipuladocgv.org/mensajeros/index.xml`
+- Artículo del mes: `https://discipuladocgv.org/articulos/index.xml`
 - Progreso de La Palabra Fiel: `https://lapalabrafiel.org/progreso/index.xml`
 - Cursos CGV: `https://discipuladocgv.org/courses/index.xml`
 - Radio CGV: the Radio entry from `https://discipuladocgv.org/index.xml`
 - Events: the configured Google and iCloud iCalendar feeds
 
-Mensajeros currently publishes entries, including an all-profiles feed and optional per-profile feeds. LPF Progress now publishes a summary entry. The Courses feed is valid but currently empty. A healthy empty feed is reported as connected with zero items, rather than as a collection failure. The monthly front-page article will be published on the CGV website; its dedicated RSS feed or public page URL still needs to be connected.
+Mensajeros currently publishes entries, including an all-profiles feed and optional per-profile feeds. Newsletter Desk lists every current profile, highlights one deterministically each month, and retrieves each profile image from same-site Open Graph metadata because the RSS itself has no image fields. LPF Progress publishes a summary entry. Courses publishes entries, but its RSS has no course-specific images. The monthly article RSS publishes entries; when its RSS omits an image, Newsletter Desk retrieves the article-specific same-site Open Graph image while ignoring the generic CGV logo. A healthy empty feed is reported as connected with zero items, rather than as a collection failure.
 
 The public CGV calendar RSS is valid, but its RSS publication dates describe feed updates while the actual event dates are embedded in descriptions. Newsletter Desk therefore continues using the linked iCalendar source for event ordering and future-event filtering.
 

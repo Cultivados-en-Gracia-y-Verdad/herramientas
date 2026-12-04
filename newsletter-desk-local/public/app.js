@@ -24,7 +24,8 @@ function openSource(type='Website'){$('#sourceForm').reset();$('#sourceType').va
 document.querySelectorAll('[data-bind]').forEach(el=>{el.value=state.fields[el.dataset.bind]||'';el.addEventListener('input',()=>{state.fields[el.dataset.bind]=el.value;save();renderPdfPreview()})});
 const makeElement=(tag,className,text)=>{const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element};
 function addPdfLink(parent,url,label='Original source'){if(!url)return;try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;const link=makeElement('a','pdf-link',label);link.href=parsed.href;link.target='_blank';link.rel='noopener';parent.append(link)}catch{}}
-function addPdfImage(parent,url,alt=''){if(!url)return;try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;const image=makeElement('img','pdf-entry-image');image.src=parsed.href;image.alt=alt;image.loading='lazy';parent.append(image)}catch{}}
+function addPdfImage(parent,url,alt='',position='center center'){if(!url)return;try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;const image=makeElement('img','pdf-entry-image');image.src=parsed.href;image.alt=alt;image.loading='lazy';if(/^(?:\d{1,3}%|left|center|right) (?:\d{1,3}%|top|center|bottom)$/.test(position))image.style.objectPosition=position;parent.append(image)}catch{}}
+function profileInitials(value){const words=String(value||'').trim().split(/\s+/).filter(word=>word.toLowerCase()!=='y');if(!words.length)return'CG';return (words[0][0]+(words.length>1?words.at(-1)[0]:words[0][1]||'')).toUpperCase()}
 function renderPdfPreview(){
   const root=$('#pdfDocument'),definitions=sourceConfig.sections||[],sections=buildNewsletterSections(collection.articles||[],definitions);
   root.replaceChildren();
@@ -61,12 +62,13 @@ function renderPdfPreview(){
         else dateCard.append(makeElement('strong','','—'),makeElement('span','','fecha'));
         entry.append(dateCard)
       }
-      if(item.imageUrl)addPdfImage(entry,item.imageUrl,item.title||'');
+      if(item.featured&&item.imageUrl)addPdfImage(entry,item.imageUrl,item.title||'',item.imagePosition);
+      if(item.compact&&section.id==='messengers')entry.append(makeElement('div','pdf-profile-initials',profileInitials(item.title)));
       if(item.featured)content.append(makeElement('p','pdf-feature-label','MENSAJERO DEL MES'));
       content.append(makeElement('h3','',item.title||'Sin título'));
       if(item.itemType==='event')content.append(makeElement('p','pdf-meta',item.dateLabel||displayDate(item.publishedAt)));
       const summary=String(item.summary||'').split(/\n\s*\n/)[0].replace(/\s+/g,' ').trim();
-      if(summary&&!item.compact)content.append(makeElement('p','',summary.length>900?summary.slice(0,899).trimEnd()+'…':summary));
+      if(summary){const limit=item.compact?155:900,summaryText=summary.length>limit?summary.slice(0,limit-1).trimEnd()+'…':summary;content.append(makeElement('p',item.compact?'pdf-compact-summary':'',summaryText));}
       const linkLabel=item.itemType==='link'?'Abrir enlace':item.featured?'Conocer su ministerio →':item.compact?'Ver perfil →':'Explorar la fuente →';addPdfLink(content,item.link||item.sourceUrl,linkLabel);entry.append(content);block.append(entry)
     }
     root.append(block)

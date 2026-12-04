@@ -80,8 +80,17 @@ test('collection persists articles, records errors, and does not add duplicates'
   const second = await collectFeeds([source], { store, fetchImpl, now });
   assert.equal(second.run.added, 0);
   assert.equal(second.articles.length, 2);
+  const revisedRss = rss.replace('First &amp; useful', 'First revised');
+  const revised = await collectFeeds([source], {
+    store,
+    fetchImpl: async () => new Response(revisedRss, { status: 200 }),
+    now
+  });
+  assert.equal(revised.run.added, 0);
+  assert.equal(revised.run.results[0].updated, 1);
+  assert.equal(revised.articles.find(article => article.link === 'https://example.com/first').title, 'First revised');
   const onDisk = JSON.parse(await readFile(file, 'utf8'));
-  assert.equal(onDisk.collectionRuns.length, 2);
+  assert.equal(onDisk.collectionRuns.length, 3);
   assert.equal(onDisk.articles.length, 2);
 });
 
