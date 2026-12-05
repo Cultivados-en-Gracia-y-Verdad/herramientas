@@ -1,5 +1,5 @@
 function newest(items) {
-  return [...items].sort((a, b) => (b.collectedAt || b.publishedAt || '').localeCompare(a.collectedAt || a.publishedAt || ''))[0];
+  return [...items].sort((a, b) => (b.publishedAt || b.collectedAt || '').localeCompare(a.publishedAt || a.collectedAt || ''))[0];
 }
 
 function newestProfiles(items) {
@@ -7,7 +7,7 @@ function newestProfiles(items) {
   for (const item of items) {
     const key = item.link || item.title;
     const current = profiles.get(key);
-    if (!current || (item.collectedAt || item.publishedAt || '') > (current.collectedAt || current.publishedAt || '')) profiles.set(key, item);
+    if (!current || (item.publishedAt || item.collectedAt || '') > (current.publishedAt || current.collectedAt || '')) profiles.set(key, item);
   }
   return [...profiles.values()].sort((a, b) => String(a.title).localeCompare(String(b.title), 'es'));
 }

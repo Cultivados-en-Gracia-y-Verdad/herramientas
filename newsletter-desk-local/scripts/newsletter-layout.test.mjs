@@ -49,3 +49,13 @@ test('monthly profile section lists each person once and features one determinis
   assert.equal(ana.imageUrl, 'https://example.com/ana-feature.jpg');
   assert.equal(ana.imagePosition, '80% 30%');
 });
+
+test('latest feed section selects newest publication rather than last-collected older article', () => {
+  const definitions = [{ id: 'article', title: 'Artículo del mes', type: 'latest', sourceUrl: 'articles' }];
+  const articles = [
+    { id: 'new', sourceUrl: 'articles', title: 'December', publishedAt: '2026-12-01T12:00:00Z', collectedAt: '2026-12-05T12:00:00Z' },
+    { id: 'old', sourceUrl: 'articles', title: 'November', publishedAt: '2026-11-01T12:00:00Z', collectedAt: '2026-12-05T12:00:01Z' }
+  ];
+  const [section] = buildNewsletterSections(articles, definitions, new Date('2026-12-05T12:00:00Z'));
+  assert.equal(section.entries[0].id, 'new');
+});

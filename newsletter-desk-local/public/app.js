@@ -21,6 +21,7 @@ async function loadSourceConfig(){try{const response=await fetch('/api/source-co
 $('#collectFeeds').onclick=async()=>{const feeds=state.sources.filter(source=>['RSS feed','Calendar feed','Website'].includes(source.type)).map(({name,url,type,followItemImages})=>({name,url,type,followItemImages}));if(!feeds.length){notify('Add a feed, calendar, or webpage first.');return}const button=$('#collectFeeds');button.disabled=true;button.textContent='Collecting…';$('#collectionStatus').textContent=`Collecting ${feeds.length} source${feeds.length===1?'':'s'}…`;try{const response=await fetch('/api/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sources:feeds})});const value=await response.json();if(!response.ok)throw new Error(value.error||'Collection failed.');collection={articles:value.articles,collectionRuns:[value.run,...collection.collectionRuns]};renderCollection();renderSources();const failures=value.run.results.filter(result=>result.status==='failed').length;notify(`${value.run.added} new item${value.run.added===1?'':'s'} saved${failures?` · ${failures} source${failures===1?'':'s'} failed`:''}.`)}catch(error){notify(error.message);await loadCollection()}finally{button.disabled=false;button.innerHTML=icon('download')+'Collect sources'}};
 function updateSourceForm(type){const calendar=type==='Calendar feed';$('#sourceModalTitle').textContent=calendar?'Add a calendar':'Add a source';$('#sourceUrl').placeholder=calendar?'webcal://... or https://...':'https://...';$('#sourceUrlHelp').textContent=calendar?'Paste the public calendar link copied from Apple Calendar or another iCalendar provider.':'A website, RSS/Atom feed, newsletter page, or document link.'}
 function openSource(type='Website'){$('#sourceForm').reset();$('#sourceType').value=type;updateSourceForm(type);$('#sourceModal').showModal()}$('#addSource').onclick=()=>openSource();$('#addCalendar').onclick=()=>openSource('Calendar feed');$('#sourceType').onchange=e=>updateSourceForm(e.target.value);$('#closeModal').onclick=()=>$('#sourceModal').close();$('#sourceModal').addEventListener('click',e=>{if(e.target===$('#sourceModal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});$('#sourceForm').onsubmit=e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));try{const url=new URL(data.url);const protocols=data.type==='Calendar feed'?['http:','https:','webcal:']:['http:','https:'];if(!protocols.includes(url.protocol))throw Error();data.url=url.href}catch(err){notify(data.type==='Calendar feed'?'Use a webcal, http, or https calendar URL.':'Use an http or https source URL.');return}state.sources.push(data);save();renderSources();$('#sourceModal').close();notify(data.type==='Calendar feed'?'Calendar added to your plan':'Source added to your plan')};
+const publicationField=document.createElement('div'),publicationLabel=document.createElement('label'),publicationInput=document.createElement('input');publicationField.className='field';publicationLabel.htmlFor='publicationNumber';publicationLabel.textContent='Número de publicación';publicationInput.id='publicationNumber';publicationInput.dataset.bind='publicationNumber';publicationInput.inputMode='numeric';publicationInput.maxLength=20;publicationInput.placeholder='Ej. 12';publicationField.append(publicationLabel,publicationInput);$('#draftSubject').closest('.field').after(publicationField);
 document.querySelectorAll('[data-bind]').forEach(el=>{el.value=state.fields[el.dataset.bind]||'';el.addEventListener('input',()=>{state.fields[el.dataset.bind]=el.value;save();renderPdfPreview()})});
 const makeElement=(tag,className,text)=>{const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element};
 function addPdfLink(parent,url,label='Original source'){if(!url)return;try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))return;const link=makeElement('a','pdf-link',label);link.href=parsed.href;link.target='_blank';link.rel='noopener';parent.append(link)}catch{}}
@@ -28,6 +29,8 @@ function addPdfImage(parent,url,alt='',position='center center'){if(!url)return;
 function profileInitials(value){const words=String(value||'').trim().split(/\s+/).filter(word=>word.toLowerCase()!=='y');if(!words.length)return'CG';return (words[0][0]+(words.length>1?words.at(-1)[0]:words[0][1]||'')).toUpperCase()}
 function renderPdfPreview(){
   const root=$('#pdfDocument'),definitions=sourceConfig.sections||[],sections=buildNewsletterSections(collection.articles||[],definitions);
+  const editionMonth=new Intl.DateTimeFormat('es',{month:'long',year:'numeric'}).format(new Date());
+  const publicationNumber=String(state.fields.publicationNumber||'').trim();
   root.replaceChildren();
   const header=makeElement('header','pdf-header');
   const headerCopy=makeElement('div','pdf-header-copy');
@@ -36,7 +39,7 @@ function renderPdfPreview(){
     makeElement('h1','','Cultivados en Gracia y Verdad'),
     makeElement('p','pdf-edition-title',state.fields.subject||new Intl.DateTimeFormat('es',{month:'long',year:'numeric'}).format(new Date())),
     makeElement('p','pdf-deck','Historias, eventos y recursos para crecer juntos.'),
-    makeElement('p','pdf-date',new Intl.DateTimeFormat('es',{dateStyle:'long'}).format(new Date()))
+    makeElement('p','pdf-date',`${editionMonth} · Publicación #${publicationNumber||'—'}`)
   );
   const artwork=makeElement('div','pdf-header-art');artwork.setAttribute('aria-hidden','true');
   const communityImage=makeElement('img','pdf-header-photo');communityImage.src='/assets/newsletter-youth-banner.png';communityImage.alt='';artwork.append(communityImage);
@@ -53,6 +56,12 @@ function renderPdfPreview(){
     heading.append(makeElement('span','pdf-section-number',String(index+1).padStart(2,'0')),makeElement('h2','',section.title));block.append(heading);
     if(!section.entries.length){block.append(makeElement('p','pdf-empty',section.emptyText||'Esta sección todavía no tiene contenido actual.'));root.append(block);return}
     filled+=1;
+    if(section.presentation==='compact-callout'){
+      const item=section.entries[0],callout=makeElement('article','pdf-entry pdf-compact-callout');
+      callout.append(makeElement('p','pdf-callout-subtitle',section.subtitle||item.title||''));
+      addPdfLink(callout,item.link||item.sourceUrl,section.linkLabel||'Abrir enlace →');
+      block.append(callout);root.append(block);return
+    }
     for(const item of section.entries){
       const entry=makeElement('article',`pdf-entry ${item.itemType==='event'?'pdf-event-entry':item.itemType==='link'?'pdf-link-entry':''} ${item.featured?'pdf-entry-featured':''} ${item.compact?'pdf-entry-compact':''}`);
       const content=makeElement('div','pdf-entry-content');
