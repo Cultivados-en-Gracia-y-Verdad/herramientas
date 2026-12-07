@@ -44,7 +44,12 @@ function entryLink(block) {
 }
 
 function entryImage(block, base) {
-  for (const match of block.matchAll(/<(media:content|media:thumbnail|enclosure)\b([^>]*)>/gi)) {
+  const candidates = [...block.matchAll(/<(media:content|media:thumbnail|enclosure)\b([^>]*)>/gi)]
+    .sort((left, right) => {
+      const priority = { 'media:thumbnail': 0, 'media:content': 1, enclosure: 2 };
+      return priority[left[1].toLowerCase()] - priority[right[1].toLowerCase()];
+    });
+  for (const match of candidates) {
     const attributes = match[2];
     const url = attributes.match(/\b(?:url|href)\s*=\s*["']([^"']+)["']/i)?.[1];
     const type = attributes.match(/\btype\s*=\s*["']([^"']+)["']/i)?.[1] || '';
@@ -298,7 +303,7 @@ export async function collectFeeds(sources, { store, fetchImpl = fetch, now = ()
               changed = true;
             }
           }
-          if (!existing.imageUrl && article.imageUrl) {
+          if (article.imageUrl && existing.imageUrl !== article.imageUrl) {
             existing.imageUrl = article.imageUrl;
             changed = true;
           }

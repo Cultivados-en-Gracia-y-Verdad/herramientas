@@ -14,6 +14,17 @@ Open **http://127.0.0.1:4173**. Stop with **Ctrl+C**. There are no dependencies 
 
 Always use the same address and port: browser data belongs to that origin. `localhost` and `127.0.0.1` have separate storage. If 4173 is occupied, stop the other process or set the `PORT` environment variable before running the command.
 
+### Optional English translation
+
+The Spanish edition remains the source edition and the only version published to the mobile website. Newsletter Desk can create a reviewable English draft and export it as a separate PDF using the OpenAI API. Create an API key, keep it on the backend as an environment variable, and then start the app from the same terminal:
+
+```sh
+export OPENAI_API_KEY="your_api_key_here"
+npm run dev
+```
+
+The default translation model is `gpt-6.2-astra`. To choose another compatible model, set `OPENAI_TRANSLATION_MODEL` before starting the server. The API key is never sent to browser code or included in plan exports. In **Draft & review**, choose **Crear borrador en inglés**, revise the editable English fields, preview the English layout, and then choose **Exportar PDF en inglés**.
+
 ## Bring your existing plan over
 
 1. In the hosted planning site, click **Export plan** in the browser where you made your edits.
@@ -39,6 +50,7 @@ Current official references:
 - Keep source attribution, dates, collection errors, deduplicated article/event records, and change-detected webpage snapshots.
 - Build a designed, section-based PDF preview from mapped sources, with original links and past events excluded.
 - Write or revise the editor’s note, inspect missing-feed warnings, and print or save the edition as PDF.
+- Optionally translate the assembled Spanish edition into an editable English review draft and export a separate English PDF.
 - Add an optional editor-note placeholder without mixing it with source content.
 - Record schedule preferences, delivery options, and unresolved requirements.
 - Save in browser storage; export and import the plan as JSON.

@@ -33,6 +33,7 @@ export function buildNewsletterSections(articles, definitions, now = new Date())
           ...profile,
           imageUrl: definition.imageOverrides?.[profile.link] || profile.imageUrl,
           imagePosition: definition.imagePositions?.[profile.link] || 'center center',
+          imageZoom: definition.imageZooms?.[profile.link] || 1,
           featured: index === featureIndex,
           compact: index !== featureIndex
         }))
@@ -43,6 +44,11 @@ export function buildNewsletterSections(articles, definitions, now = new Date())
         .filter(article => !definition.linkEquals || article.link === definition.linkEquals)
         .filter(article => !definition.linkPrefix || article.link?.startsWith(definition.linkPrefix)));
       if (item) entries = [item];
+    } else if (definition.type === 'catalog-sample' && definition.sourceUrl) {
+      const catalog = newestProfiles(articles.filter(article => article.sourceUrl === definition.sourceUrl));
+      const limit = Math.max(1, Math.min(Number(definition.limit) || 5, catalog.length));
+      if (limit === 1) entries = catalog.slice(0, 1);
+      else if (limit) entries = Array.from({ length: limit }, (_, index) => catalog[Math.round(index * (catalog.length - 1) / (limit - 1))]);
     } else if (definition.type === 'links') {
       entries = (definition.links || []).map((link, index) => ({
         id: `${definition.id}-link-${index}`,

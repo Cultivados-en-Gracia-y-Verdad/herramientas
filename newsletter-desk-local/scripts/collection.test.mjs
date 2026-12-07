@@ -39,8 +39,8 @@ test('RSS and Atom entries retain attribution while removing markup', () => {
 });
 
 test('RSS images are read from media fields and same-site profile metadata can fill missing images', async () => {
-  const mediaRss = `<rss><channel><item><title>With image</title><link>https://example.com/profile</link><guid>media</guid><media:content url="https://example.com/photo.jpg" type="image/jpeg" /></item></channel></rss>`;
-  assert.equal(parseFeed(mediaRss, source)[0].imageUrl, 'https://example.com/photo.jpg');
+  const mediaRss = `<rss><channel><item><title>With image</title><link>https://example.com/profile</link><guid>media</guid><media:content url="https://example.com/photo.jpg" type="image/jpeg" /><media:thumbnail url="https://example.com/photo-small.jpg" /></item></channel></rss>`;
+  assert.equal(parseFeed(mediaRss, source)[0].imageUrl, 'https://example.com/photo-small.jpg');
 
   const profileSource = { ...source, type: 'RSS feed', followItemImages: true };
   const profileRss = `<rss><channel><item><title>Profile</title><link>https://example.com/profile</link><guid>profile</guid></item></channel></rss>`;

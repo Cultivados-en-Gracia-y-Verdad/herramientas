@@ -33,7 +33,8 @@ test('monthly profile section lists each person once and features one determinis
     type: 'monthly-feature-list',
     sourceUrl: 'profiles',
     imageOverrides: { 'https://example.com/ana': 'https://example.com/ana-feature.jpg' },
-    imagePositions: { 'https://example.com/ana': '80% 30%' }
+    imagePositions: { 'https://example.com/ana': '80% 30%' },
+    imageZooms: { 'https://example.com/ana': 1.25 }
   }];
   const articles = [
     { id: 'ana-old', sourceUrl: 'profiles', title: 'Ana', link: 'https://example.com/ana', collectedAt: '2026-10-01T00:00:00Z' },
@@ -48,6 +49,7 @@ test('monthly profile section lists each person once and features one determinis
   assert.equal(ana.id, 'ana-new');
   assert.equal(ana.imageUrl, 'https://example.com/ana-feature.jpg');
   assert.equal(ana.imagePosition, '80% 30%');
+  assert.equal(ana.imageZoom, 1.25);
 });
 
 test('latest feed section selects newest publication rather than last-collected older article', () => {
@@ -58,4 +60,17 @@ test('latest feed section selects newest publication rather than last-collected 
   ];
   const [section] = buildNewsletterSections(articles, definitions, new Date('2026-12-05T12:00:00Z'));
   assert.equal(section.entries[0].id, 'new');
+});
+
+test('course catalog selects six representative entries across the full list', () => {
+  const definitions = [{ id: 'courses', type: 'catalog-sample', sourceUrl: 'courses', limit: 6 }];
+  const articles = Array.from({ length: 20 }, (_, index) => ({
+    id: `course-${index + 1}`,
+    sourceUrl: 'courses',
+    title: `Course ${String(index + 1).padStart(2, '0')}`,
+    link: `https://example.com/course-${index + 1}`
+  }));
+  const [section] = buildNewsletterSections(articles, definitions, new Date('2026-12-05T12:00:00Z'));
+  assert.equal(section.entries.length, 6);
+  assert.deepEqual(section.entries.map(item => item.title), ['Course 01', 'Course 05', 'Course 09', 'Course 12', 'Course 16', 'Course 20']);
 });
