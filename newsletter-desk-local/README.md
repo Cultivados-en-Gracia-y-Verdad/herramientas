@@ -16,14 +16,14 @@ Always use the same address and port: browser data belongs to that origin. `loca
 
 ### Optional English translation
 
-The Spanish edition remains the source edition and the only version published to the mobile website. Newsletter Desk can create a reviewable English draft and export it as a separate PDF using the OpenAI API. Create an API key, keep it on the backend as an environment variable, and then start the app from the same terminal:
+The Spanish edition remains the source edition and the only version published to the mobile website. Newsletter Desk can create a reviewable English draft and export it as a separate PDF using the OpenAI API. Create an API key, then open the project’s ignored `.env` file and add it after `OPENAI_API_KEY=`:
 
-```sh
-export OPENAI_API_KEY="your_api_key_here"
-npm run dev
+```dotenv
+OPENAI_API_KEY=your_api_key_here
+OPENAI_TRANSLATION_MODEL=gpt-6.2-astra
 ```
 
-The default translation model is `gpt-6.2-astra`. To choose another compatible model, set `OPENAI_TRANSLATION_MODEL` before starting the server. The API key is never sent to browser code or included in plan exports. In **Draft & review**, choose **Crear borrador en inglés**, revise the editable English fields, preview the English layout, and then choose **Exportar PDF en inglés**.
+Run `npm run dev` after saving the file. The server loads `.env` automatically. The default translation model is `gpt-6.2-astra`; change `OPENAI_TRANSLATION_MODEL` only if you want another compatible model. The `.env` file is excluded from Git, and the API key is never sent to browser code or included in plan exports. In **Draft & review**, choose **Crear borrador en inglés**, revise the editable English fields, preview the English layout, and then choose **Exportar PDF en inglés**.
 
 ## Bring your existing plan over
 

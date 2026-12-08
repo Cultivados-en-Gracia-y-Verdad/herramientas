@@ -6,8 +6,8 @@
   "description": "Local newsletter planning app, ready for continued development with Codex.",
   "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "start": "node scripts/dev.mjs",
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "start": "node --env-file-if-exists=.env scripts/dev.mjs",
     "check": "node --check public/app.js && node --check public/newsletter-draft.js && node --check public/newsletter-layout.js && node --check public/plan-data.js && node --check scripts/collection.mjs && node --check scripts/publishing.mjs && node --check scripts/translation.mjs && node --check scripts/dev.mjs",
     "test": "node --test scripts/*.test.mjs"
   }
