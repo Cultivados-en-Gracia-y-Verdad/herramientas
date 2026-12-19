@@ -1,10 +1,10 @@
-# Filemón · Local publisher branch
+# Filemón · Published
 
-Branch `macula/filemon-a4f7549cde47` at `a2a7d6c3f514f139a3e255e2f0de03a1db09a3e2` is based on `12d2f306a9918a138af5a3b242a64577be1863ed`. Only the advisory and manifest differ.
-The branch is local. Publication requires both exact files on main.
+[Pull request 24](https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data/pull/24) merged into [cgv-data main](https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data/commit/37e6054430a0167508abc5d0cf2b514f654b777b).
 
-```sh
-git -C "/Users/johnwry/Nextcloud/Documents/GitHub/herramientas/MACULA/.publisher/cgv-data" push -u origin macula/filemon-a4f7549cde47
-```
+Both published files match the validated export byte for byte. The merge changed only these two files. A separate earlier commit changed two Finder metadata files. Filemón text, alignment and native tokens are unchanged.
 
-[Compare after pushing](https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data/compare/main...macula/filemon-a4f7549cde47?expand=1)
+| File | SHA-256 |
+|---|---|
+| advisories/macula/filemon.macula-advisory.json | a4f7549cde47cb8ed7e4e4993ab118c9a23d437e34f9004e574fc28796d82776 |
+| advisories/macula/filemon.macula-advisory.manifest.json | 625749eea633c8560fe797182f1885b7b25ea3df15148c17b7f4e6c21911268e |

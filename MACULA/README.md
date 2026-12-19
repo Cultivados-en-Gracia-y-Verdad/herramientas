@@ -27,11 +27,11 @@ Double-click [Review-Filemon.command](Review-Filemon.command) to build and check
 - [retry_filemon.py](retry_filemon.py) offers one optional follow-up for four rejected lexical findings. It sends only the selected gap details, Greek contexts and rejection reasons. The combined local estimate must remain below or equal to USD 0.03 at the configured rates. This estimate is not an account spending limit. A timeout never triggers an automatic payment. Saved responses under `.openai-review` are reused and may sync through Nextcloud. The follow-up has been tested offline only.
 - Run `python3 -B resolve_filemon.py` for a free local rebuild. Run `python3 -B -m unittest -b test_audit_filemon test_review_filemon test_resolve_filemon` for the 24 audit and resolution tests.
 
-## Local publication branch prepared
+## Filemón published
 
-[Filemon-Publication.md](exports/12d2f306a9918a138af5a3b242a64577be1863ed/Filemon-Publication.md) records the local branch, commit, push command and comparison URL. No push or PR has been made. A human controls both actions. Publication requires verifying that the exact advisory and manifest are on main.
+[Pull request 24](https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data/pull/24) merged at `37e6054430a0167508abc5d0cf2b514f654b777b`. Both files were verified byte for byte on main. See [Filemon-Publication.md](exports/12d2f306a9918a138af5a3b242a64577be1863ed/Filemon-Publication.md) and [filemon-publication.json](filemon-publication.json). Machine evidence remains unreviewed. All input pins below refer to the original build snapshot.
 
-[The publisher](publish_filemon.py) uses a separate clean sparse clone under `.publisher/cgv-data` fetched from the official GitHub origin. Its temporary worktree is removed after the commit. The existing sibling checkout and its two modified Finder files are untouched. The publisher refuses dirty publication inputs, stale pins, branch collisions, mismatched regeneration or changes outside the pair. Rerunning it refuses the existing branch. Use the receipt above for this release.
+[The publisher](publish_filemon.py) uses a separate clean sparse clone under `.publisher/cgv-data` fetched from the official GitHub origin. Its temporary worktree is removed after the commit. The existing sibling checkout and its two modified Finder files are untouched. The publisher refuses dirty publication inputs, stale pins, branch collisions, mismatched regeneration or changes outside the pair. Rerunning it refuses the existing branch. The receipt above records the verified release.
 
 ### Additive schema migration for Filemón
 
