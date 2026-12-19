@@ -43,6 +43,16 @@ npm run import -- data/import/biblical_prediction_catalog_873.csv biblical-predi
 
 The importer recognizes common column names for source ID, Scripture reference, study URL, classification, fulfillment claim, and Payne mapping. It stores every original column in `imported_metadata`, reports rows missing an ID or Scripture reference, and uses `(source name, original source ID)` as its duplicate key. Reimport updates source metadata but never overwrites independent review fields.
 
+### Embedding LPF Scripture text
+
+Import the canonical LPF translation plus locally available OSHB/WLC Hebrew and TR1894 Greek alignments from the LPF repository:
+
+```bash
+npm run import:lpf -- /path/to/LaPalabraFiel
+```
+
+The importer reads only canonical files under `translation/`, not pipeline drafts. It stores a reproducible source hash, edition, original-language source, and the LPF `CC BY-NC-ND 4.0` license. Reimporting updates the text snapshot without changing passage reviews.
+
 After importing, confirm the JSON report says `totalRows: 873` and `skipped: 0`. Any listed error needs correction in the source file rather than fabricated replacement data.
 
 ## Running

@@ -13,8 +13,9 @@ export interface Statement {
   announcement_time: string | null; predicted_time: string | null; evidence_notes: string | null; review_status: string;
 }
 export interface History { id: number; field_name: string; previous_value: string; new_value: string; changed_at: string; evidence?: string; }
+export interface ScriptureVerse { book: string; chapter: number; verse: number; edition: string; spanish_text: string; original_text: string | null; original_language: 'hebrew' | 'greek' | null; license: string; source_revision: string; }
 export interface PassageDetail extends PassageListItem {
   review_notes: string; passage_text: string | null; text_source: string | null; original_source_url: string | null;
   original_classification: string | null; original_fulfillment_claim: string | null; payne_mapping: string | null;
-  imported_metadata: string; statements: Statement[]; history: History[];
+  imported_metadata: string; statements: Statement[]; history: History[]; scripture_verses: ScriptureVerse[];
 }

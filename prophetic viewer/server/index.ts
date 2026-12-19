@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import { migrate, openDatabase, projectRoot } from './db.js';
+import { versesForReference } from './lpf-importer.js';
 
 const db = openDatabase();
 migrate(db);
@@ -52,6 +53,7 @@ app.get('/api/passages/:id', (req, res) => {
   if (!passage) return res.status(404).json({ error: 'Passage not found' });
   passage.statements = db.prepare('SELECT * FROM predictive_statements WHERE passage_id=? ORDER BY id').all(req.params.id);
   passage.history = db.prepare(`SELECT * FROM review_history WHERE entity_type='passage' AND entity_id=? ORDER BY id DESC`).all(req.params.id);
+  passage.scripture_verses = versesForReference(db, String(passage.original_reference));
   res.json(passage);
 });
 

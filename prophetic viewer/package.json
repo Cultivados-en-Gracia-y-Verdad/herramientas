@@ -9,6 +9,7 @@
     "start": "NODE_ENV=production tsx server/index.ts",
     "migrate": "tsx server/migrate.ts",
     "import": "tsx server/import-cli.ts",
+    "import:lpf": "tsx server/import-lpf-cli.ts",
     "test": "vitest run"
   },
   "dependencies": {

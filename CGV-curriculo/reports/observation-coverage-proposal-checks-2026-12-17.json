@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-17",
+  "status": "reviewed non-normative proposal",
+  "proposalSha256": "aa41d819b54057595c2a37261143a5d2b0ecc774e5c0018cc657c18777fd184f",
+  "reviewSha256": "a94fe3579e8a21c83fce7190fbb57e51307085f71ba594354bc9778c155515a4",
+  "domains": [
+    {
+      "id": 1,
+      "title": "Textual basis and source correspondence — prerequisite"
+    },
+    {
+      "id": 2,
+      "title": "Units and boundaries"
+    },
+    {
+      "id": 3,
+      "title": "Morphology and agreement"
+    },
+    {
+      "id": 4,
+      "title": "Predication, participants and roles"
+    },
+    {
+      "id": 5,
+      "title": "Phrase structure and complements"
+    },
+    {
+      "id": 6,
+      "title": "Complete clause inventory"
+    },
+    {
+      "id": 7,
+      "title": "Dependencies, coordination and connective relationships"
+    },
+    {
+      "id": 8,
+      "title": "Reference, cohesion and omitted material"
+    },
+    {
+      "id": 9,
+      "title": "Word meaning, expressions and definitions"
+    },
+    {
+      "id": 10,
+      "title": "Negation, modality, quantification and scope"
+    },
+    {
+      "id": 11,
+      "title": "Time, aspect, events and setting"
+    },
+    {
+      "id": 12,
+      "title": "Speaker, addressee and communicative act"
+    },
+    {
+      "id": 13,
+      "title": "Content of the claims"
+    },
+    {
+      "id": 14,
+      "title": "Argument and development of thought"
+    },
+    {
+      "id": 15,
+      "title": "Information progression and prominence"
+    },
+    {
+      "id": 16,
+      "title": "Repetition and literary patterning"
+    },
+    {
+      "id": 17,
+      "title": "Literary form and genre-sensitive development"
+    },
+    {
+      "id": 18,
+      "title": "Immediate context, setting and whole-book continuity"
+    },
+    {
+      "id": 19,
+      "title": "Scripture quotations, allusions and comparisons"
+    },
+    {
+      "id": 20,
+      "title": "Explicit evaluations, motives, emotions and tensions"
+    },
+    {
+      "id": 21,
+      "title": "Purpose, synthesis and H1/H2 architecture"
+    }
+  ],
+  "checks": {
+    "orderedDomains": 21,
+    "genreProfiles": 11,
+    "universalScopeNoBookSpecificRule": "checked",
+    "coverageMatrixAndEvidenceFields": "independently reviewed",
+    "priorFindings": "eight materially resolved",
+    "independentReview": "bounded methodological review; no global exhaustiveness certificate"
+  },
+  "methodBaseCommit": "d7ea0c53d5101606616862c534beb8ed74ff510b",
+  "reviewedSources": [
+    {
+      "path": "DOCUMENT_MAP.md",
+      "sha256": "cb9c6a8a53ab9b989288d01fe2708b6420927dece404b1114eaffcd07fe155af"
+    },
+    {
+      "path": "cgv_hermeneutical_constitution_draft.md",
+      "sha256": "fa30dd6ff29032d5a2e20bc4627cf5ea2d4f8b24b573f4e42d064e0d58536591"
+    },
+    {
+      "path": "WORKFLOW.md",
+      "sha256": "71bbdd82828a5208810d52ae2960f8f999969eefee1bfcde53144352381f1bfc"
+    },
+    {
+      "path": "MANUAL_STANDARD.md",
+      "sha256": "e2dd04dc11a0cfd26298791c9657fb6b6943d5507b9016416563828c83c1fb9b"
+    },
+    {
+      "path": "CGV INTERNAL – STRUCTURE FOUNDATION.md",
+      "sha256": "2b4684229ab5c943b120d86e6a5cb8c084668a128c648e583e0a893187ad4fd7"
+    },
+    {
+      "path": "PART 1 — CGV CLAUSE-TO-PARAGRAPH DRILL SHEET (FOUNDATION LAYER).md",
+      "sha256": "ba4b4517557176d9327f2cfbf78e2c46294bbfbcfc741442deae3fc1b89872e5"
+    },
+    {
+      "path": "ROOTS_PHILOSOPHY (1).md",
+      "sha256": "a7cad69a4c4aec9ae9971fc3248f4cd8abe8b1d6967bc0708042dbd68b28d07d"
+    },
+    {
+      "path": "contracts/SPEAKER_HEARING_CONTRACT.md",
+      "sha256": "9b8caf64a28662f785d68abd231515c32eed07d47f45327dbd331a236119cd74"
+    }
+  ],
+  "notPerformed": [
+    "Normative adoption",
+    "Application/schema or gate changes",
+    "Representative genre/language implementation validation",
+    "Any change to existing course verification verdicts"
+  ],
+  "proposedArtifacts": [
+    {
+      "path": "proposals/OBSERVATION_COVERAGE_PROPOSAL.md",
+      "sha256": "aa41d819b54057595c2a37261143a5d2b0ecc774e5c0018cc657c18777fd184f"
+    },
+    {
+      "path": "reports/observation-coverage-proposal-review-2026-12-17.md",
+      "sha256": "a94fe3579e8a21c83fce7190fbb57e51307085f71ba594354bc9778c155515a4"
+    }
+  ]
+}

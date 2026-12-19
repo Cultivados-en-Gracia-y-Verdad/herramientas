@@ -3,6 +3,9 @@ import type { DatabaseSync } from 'node:sqlite';
 import { migrate, openDatabase } from '../server/db.js';
 import { importRows } from '../server/importer.js';
 import { findChronologyCycle } from '../server/chronology.js';
+import { parsePassageReference, parseTranslation } from '../server/lpf-importer.js';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 let db: DatabaseSync | undefined;
 afterEach(() => { db?.close(); db = undefined; });
@@ -72,5 +75,17 @@ describe('relative chronology', () => {
   it('works without absolute dates and flags contradictory cycles', () => {
     expect(findChronologyCycle([{ eventA: 1, eventB: 2, type: 'before' }])).toBeNull();
     expect(findChronologyCycle([{ eventA: 1, eventB: 2, type: 'before' }, { eventA: 2, eventB: 3, type: 'before' }, { eventA: 3, eventB: 1, type: 'before' }])).toEqual([1, 2, 3, 1]);
+  });
+});
+
+describe('LPF references', () => {
+  it('preserves complete Spanish text containing the letter z', () => {
+    const fixture = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'lpf-z.md');
+    expect(parseTranslation(fixture, 'Genesis')[0].spanish).toBe('Él te herirá cabeza, y tú le herirás talón.');
+  });
+
+  it('parses single verses and cross-chapter ranges without inventing boundaries', () => {
+    expect(parsePassageReference('Genesis 3:15')).toEqual({ book:'Genesis', startChapter:3, startVerse:15, endChapter:3, endVerse:15 });
+    expect(parsePassageReference('Isaiah 63:7-64:12')).toEqual({ book:'Isaiah', startChapter:63, startVerse:7, endChapter:64, endVerse:12 });
   });
 });

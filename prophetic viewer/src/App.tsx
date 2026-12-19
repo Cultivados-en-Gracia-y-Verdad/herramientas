@@ -11,6 +11,10 @@ const nice = (value: string) => labels[value] || value.replaceAll('_', ' ');
 
 function Badge({ value, tone }: { value: string; tone?: string }) { return <span className={`badge ${tone || value}`}>{nice(value)}</span>; }
 
+function RichText({ text }: { text: string }) {
+  return <>{text.split(/(\*[^*]+\*)/g).filter(Boolean).map((part, index) => part.startsWith('*') && part.endsWith('*') ? <em key={index}>{part.slice(1,-1)}</em> : <span key={index}>{part}</span>)}</>;
+}
+
 function EmptyCatalog() {
   return <div className="empty-state">
     <div className="empty-icon">⌁</div><h2>No catalog has been imported</h2>
@@ -46,8 +50,15 @@ function ReviewPanel({ id, close, refresh }: { id: number; close: () => void; re
     <header className="drawer-head"><div><p className="eyebrow">Textual review</p><h2>{item.original_reference}</h2><p className="source-id">{item.source_name} · Record {item.original_source_id}</p></div><button className="icon-button" onClick={close} aria-label="Close">×</button></header>
     <div className="drawer-body">
       <section className="principle"><strong>Begin with the text.</strong><span>Imported interpretations remain hidden until you choose to compare them.</span></section>
-      <section><div className="section-title"><h3>Passage text</h3><Badge value={item.text_source || 'No text source'} tone="neutral" /></div>
-        {item.passage_text ? <blockquote>{item.passage_text}</blockquote> : <div className="text-missing">No licensed biblical text is attached. Consult the reference above; do not substitute a translation silently.</div>}
+      <section><div className="section-title"><h3>Texto bíblico</h3>{item.scripture_verses?.length ? <Badge value="LPF · OSHB/WLC / TR1894" tone="neutral" /> : <Badge value={item.text_source || 'No text source'} tone="neutral" />}</div>
+        {item.scripture_verses?.length ? <div className="scripture-stack">{item.scripture_verses.map(verse => <article className="parallel-verse" key={`${verse.chapter}:${verse.verse}`}>
+          <div className="verse-reference">{verse.book} {verse.chapter}:{verse.verse}</div>
+          <div className="parallel-grid">
+            <div className="source-pane"><span className="text-label">{verse.original_language === 'hebrew' ? 'HEBREO · OSHB/WLC' : verse.original_language === 'greek' ? 'GRIEGO · TR1894' : 'TEXTO ORIGINAL'}</span>{verse.original_text ? <p lang={verse.original_language === 'hebrew' ? 'he' : 'grc'} dir={verse.original_language === 'hebrew' ? 'rtl' : 'ltr'}>{verse.original_text}</p> : <p className="unavailable">Texto original alineado aún no importado para este versículo.</p>}</div>
+            <div className="spanish-pane"><span className="text-label">ESPAÑOL · LPF</span><p lang="es"><RichText text={verse.spanish_text} /></p></div>
+          </div>
+        </article>)}</div> : item.passage_text ? <blockquote>{item.passage_text}</blockquote> : <div className="text-missing">No licensed biblical text is attached. Consult the reference above; do not substitute a translation silently.</div>}
+        {item.scripture_verses?.length > 0 && <p className="text-provenance">LPF, texto reproducido sin adaptación · CC BY-NC-ND 4.0 · Original: {item.scripture_verses.some(v=>v.original_language==='hebrew') ? 'OSHB/WLC' : 'TR1894'}</p>}
       </section>
       <form onSubmit={saveReview}>
         <section><h3>Textual assessment</h3><div className="form-grid">
