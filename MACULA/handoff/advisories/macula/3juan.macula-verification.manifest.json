@@ -1,0 +1,50 @@
+{
+  "advisorySha256": "44e87ebdda9217609602e1507515830ff4e3536dd150f1d1d36380422a353caf",
+  "approval": null,
+  "attribution": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/. © 2022–2024 Biblica, Inc. https://creativecommons.org/licenses/by/4.0/",
+  "binding": "f1aff79035db5d747a819c1c85d2b24df01c3e606bd97a764bc55e30102c13c1",
+  "blockingCases": 0,
+  "book": "3juan",
+  "cases": 22,
+  "checkedRevision": "5538d381db133951a3012578a36d674f359444f3",
+  "dataset": "macula-verification/3juan",
+  "evidenceSha256": "f1d1fe8ccc1f6f5321b44375f608b5ed630d3116fb4aa19b201f3e32e959a19a",
+  "exclusions": [
+    {
+      "publishedCode": "RD----DPN-",
+      "sourceCode": "D-DPM",
+      "structuredValue": "neuter",
+      "terminal": "1:10!19",
+      "unavailable": "gender"
+    },
+    {
+      "publishedCode": "RP----GPM-",
+      "sourceCode": "P-GPF",
+      "structuredValue": "masculine",
+      "terminal": "1:9!8",
+      "unavailable": "gender"
+    }
+  ],
+  "finished": true,
+  "generator": {
+    "sha256": "8ba5e128f2f33fff6c239c844b5b9410eb4ebc6b2f91a1338bab930bf7561a41",
+    "version": "1.0.0"
+  },
+  "grammarTransfer": false,
+  "lexicalCases": 20,
+  "license": "CC BY 4.0",
+  "manifestSha256": "59a4bd2bd38b684cf88c90455f68d6cad443290d332f8904fa98fda62789c234",
+  "provenance": {
+    "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+    "dataset": "macula-greek/SBLGNT/lowfat",
+    "evidence": "SHA-256 of archived verification.json",
+    "publisher": "MACULA Advisory Desk",
+    "repository": "https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data",
+    "source": "Clear-Bible/macula-greek"
+  },
+  "schema": "macula-verification-manifest",
+  "schemaVersion": 1,
+  "scope": "LPF lexical advisory",
+  "status": "verified-with-limits",
+  "version": "1.0.0"
+}

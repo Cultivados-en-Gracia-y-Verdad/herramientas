@@ -1,3 +1,5 @@
+> **Historical proposal · superseded for Course Creator.** For Course Creator use [the adopted production standard](../COURSE_CREATOR_STANDARD.md) and [workflow](../WORKFLOW.md). This document does not govern that route.
+
 # Proposed CGV method — observations, grammatical connections and verification
 
 Date: 2026-12-17

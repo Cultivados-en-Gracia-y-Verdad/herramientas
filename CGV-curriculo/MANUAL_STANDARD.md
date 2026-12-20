@@ -1,4 +1,4 @@
-# CGV — Production Workflow
+# CGV — Manual Standard
 
 The objective production, verification, and release process for **every** CGV manual.
 
@@ -6,7 +6,7 @@ This document is universal. It never becomes book-specific. Anything true only o
 only of 1 Juan, belongs in that book's spec — see [Scope boundary](#scope-boundary).
 
 ```
-WORKFLOW.md              universal production standard  (this file)
+WORKFLOW.md              universal production workflow
     ↓
 specs/{libro}.md         book-specific specification
 manifests/{libro}.json   book-specific machine-readable contract
@@ -45,7 +45,17 @@ the case. Every gate has an uncovered case.
 
 ---
 
-## 3. Universal CGV structure
+## 3. Presentation formats and shared protections
+
+### Course Creator · adopted 2026-12-19
+
+Apply [COURSE_CREATOR_STANDARD.md](COURSE_CREATOR_STANDARD.md) §§7–10 to new Course Creator output. Check each complete LPF verse and its phrase sequence separately against the source. H4 introduces a verse or textual unit. Retain independent and dependent clause IDs as evidence even when a sentence crosses verses. H2 carries the subsection summary and H3 is optional. Use short slide units with indented explanation and visible grammatical reasoning. Audit omissions and the author's development under §12 of that standard. Keep technical evidence accessible without imposing a commentary count.
+
+For H1–H3, begin the heading with the reference, a spaced hyphen and the title in the same type size and weight. Keep them in one continuous heading across Markdown, HTML, print and slides. Allow natural wrapping. For H4, place the reference on its own line immediately above the full verse.
+
+### Existing Compiler and hearing format
+
+The hierarchy, marker syntax, H2 context quotes, clause packaging, footnote conventions, locked model, hearing remap and density targets below apply to existing Compiler/hearing manuscripts and compatible intermediate artifacts only. They do not define the Course Creator student layout. On both routes retain source integrity, speaker and participant controls, sequence, drift checks, protected content, clearance and all required gates. Where a tool cannot verify the registered format, report the limitation and hold clearance until compatible verification exists. Never bypass an authority check or force a new manuscript into the old layout to get a pass.
 
 ### Hierarchy
 
@@ -282,7 +292,7 @@ order into a timeline.
 *primero*, *antes*, *todavía*, *aún*, *lo que sigue*, *pasa a* — classify each hit as
 explicit textual time · textual/discourse sequence · unsupported event chronology.
 
-## Production template (HARD)
+## Production template (HARD) — existing hearing format only
 
 **Model unit:** Apocalipsis 1:1–8 in `curriculo/23.Apocalipsis/manual/manual.md`.
 Every later H2 in that book — and every CGV hearing manual built this way — must come out in
@@ -367,7 +377,7 @@ never PDF-export the legacy file by mistake.
 
 Use `scripts/cleanup-stock-comments.py` after a bulk merge from the editor draft.
 
-### Protected content
+### Protected content — all formats
 
 Never altered by any agent, in any mode:
 
@@ -377,7 +387,7 @@ Never altered by any agent, in any mode:
 - `*` mechanical/evidence lines
 - footnote definitions
 
-Problems in protected content are **flagged upstream to Observer/Compiler**, never repaired in
+Problems in protected content are **flagged to the originating observation, compilation or source stage**, never repaired in
 the manuscript. Repairing a symptom in place hides the defect and it regenerates.
 
 ---
@@ -387,7 +397,9 @@ the manuscript. Repairing a symptom in place hides the defect and it regenerates
 A CGV manual **guides the reader through the text**, phrase by phrase. Explanation always
 follows the text; it never precedes it.
 
-Forbidden in commentary: interpretation, application, theological teaching, imported
+Course Creator explanations must show the evidence and how the phrase develops the thought. Preserve the strength of direct statements, reasonable deductions and genuine limits under COURSE_CREATOR_STANDARD §2. Explain enough for the student to follow the reasoning. Never invent a difficulty to fill a slide.
+
+Forbidden in commentary: imported interpretation, analyst-supplied application, theological teaching, imported
 conclusions from later in the book, invented questions, fabricated telos, workshop hypotheses
 presented as headings.
 
@@ -448,8 +460,9 @@ Each agent has a job description **and a clearance**. Authority is enforced mech
 
 | Agent | Can | Cannot |
 |---|---|---|
-| **Arquitecto** | telos, H1/H2/H3 naming, architecture | verify its own claims; alter technical source data |
-| **Escriba** | write prose, split `+`, refine `###` | verify its own historical/theological claims; touch `####` or `-` |
+| **Course Creator coordinator** | record independently cleared inventory revisions under WORKFLOW §16 | approve its own proposals, rewrite evidence or grant release |
+| **Arquitecto** | propose inventory, telos, headings and architecture | verify its own claims; alter technical source data |
+| **Escriba** | write prose, split `+`, refine `###` | supply external historical or theological claims; verify its own work; touch `####` or `-` |
 | **Editor** | whitespace, markdown corruption, structural damage, marker violations, footnote integrity | change wording; add facts; change Scripture |
 | **Corrector** | `>` prose, pacing, transitions, `### En síntesis` wording, `Actores principales` → prose, stock-closer removal | add facts or analysis; lexical, historical or theological claims; resolve a tension the text leaves open; touch protected content |
 | **Verificador** | identify problems | rewrite anything; approve anything |

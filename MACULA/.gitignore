@@ -1,0 +1,9 @@
+# Local credentials, editor backups and verification caches
+.env
+.env.*
+.env~
+!.env.example
+.openai-review/
+.verification/
+.publisher/
+__pycache__/

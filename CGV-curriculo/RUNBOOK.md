@@ -17,6 +17,23 @@ authoritative — never infer state from a conversation.**
 
 ---
 
+## Select the production route
+
+Record the route, presentation format and standard revision in the course specification. Manager remains authoritative. [COURSE_CREATOR_STANDARD.md](COURSE_CREATOR_STANDARD.md) v0.2 is adopted policy. The steps below specify the required evidence and do not assert that Course Creator software or compatible checkers already exist.
+
+### Course Creator
+
+1. Inspect the pinned LPF, alignment, designated source, morphology and MACULA publication locally. Show coverage and affected claims. Apply G0 below before compilation. Never launch paid work on inspection. Before paid execution require an estimate, explicit spending authority and an enforceable cap.
+2. Record complete grammatical, discourse and literary observations in the course. Check every applicable unit against the source. Independently review the record, compile the controlled skeleton and retain checksums. Apply G1–G4. No personal Observer progress is required.
+3. At G5 follow WORKFLOW §§16–17. Independently review both inventory and hierarchy, record the cleared inventory with provenance and escalate material unresolved decisions. Never ask the proposer to certify its own work.
+4. At G6 follow Course Creator §§7–10. Record authorizations for cross-book teaching connections. Deliver full verse, phrases, reasoning and explanations with reference-first headings.
+5. Run editorial, independent textual and mechanical checks through G7–G8, including omissions, drift, preserved tension and slide fidelity. Correct at origin and reverify. Apply G9–G10 to the exact reviewed revision. Publish only authorized outputs.
+6. Use supported Manager operations. If a required handoff or checker cannot represent this route, report the blocker. Never fabricate Observer progress, relabel a legacy result or skip a gate.
+
+### Existing Reader/Observer and hearing workflow
+
+The application-specific commands, Cursor instructions, manual inventory sign-off, hearing loop and legacy layout below describe that route. Shared source, independent verification and Manager requirements continue to apply to both.
+
 ## Preflight
 
 - [ ] `@arquitecto` appears in Cursor. The agents live in `herramientas/CGV-curriculo/.cursor/` and
@@ -40,7 +57,7 @@ certification.
 cgv gate0 accept <libro> --attestation path/to/alignment-attestation.yaml
 ```
 
-If you choose to proceed without an attestation, say so on the record rather than faking a pass:
+Course Creator requires G0 PASS before compilation. A missing attestation blocks the handoff. Only when the existing specification expressly permits a skip under STATE_MODEL §6 may an operator record the reason below. A skip cannot authorize compilation under §11.
 
 ```bash
 cgv gate <libro> G0_ALIGNMENT SKIPPED --notes "reason, and who decided"
@@ -50,7 +67,7 @@ Never hand-set `PASS`. That is the producer self-certifying.
 
 ---
 
-## G1_COMPILE — Observer to skeleton
+## G1_COMPILE — personal Observer route to skeleton
 
 1. Jason assists the human until the Observer JSON is complete. Jason is not a workflow stage.
 2. Export the Observer progress into `{NN.Curso}/observation/`.
@@ -140,7 +157,7 @@ cgvs/verify-blocks.py --blocks {NN.Curso}/blocks.md --lbf cgv-data/bibles/LBF/<l
 cgv gate <libro> G5_ARCHITECTURE PASS --notes "blocks approved; architecture rests on them"
 ```
 
-### Hearing production — H2 loop (locked)
+### Existing hearing production — H2 loop (locked)
 
 Once H2 spans exist, **student analysis is remapped one H2 at a time**. Model unit:
 Apocalipsis 1:1–8. See `MANUAL_STANDARD.md` § *Production template*.

@@ -353,6 +353,8 @@ gates:
 
 Compilation may run only if `G0_ALIGNMENT = PASS`.
 
+For Course Creator, record the observation input and its independent review under WORKFLOW §§13–15. Personal Observer progress is optional. Retain route, standard, advisory revision, observation checksum and verification evidence in the course records referenced by provenance. This amendment adds no runtime fields, status values or alternate gate transitions.
+
 After successful compile:
 
 ```text
@@ -368,6 +370,10 @@ G2_MECHANICAL = READY
 Any upstream change can invalidate downstream work.
 
 Examples:
+
+### Course Creator dependencies
+
+A changed advisory, observation record, method or comparison decision requires a documented impact assessment. Reopen the earliest affected gate and invalidate dependent results under this section. Preserve only demonstrably unaffected work. Architecture includes the reviewed inventory and hierarchy. A change to either invalidates dependent writing and approvals. Never carry an approval to a different artifact checksum.
 
 ### Source revision changes
 
@@ -735,7 +741,7 @@ Additionally:
 
 ## 26. Human Approval
 
-Human approval must be explicit.
+Human approval must be explicit. Independent G5 review can clear routine Course Creator inventories and hierarchies under WORKFLOW §§16–17. That review never grants human approval. Retain required comparison decisions and unresolved material findings with the reviewed revision. Gate 0 requirements, explicit risk acceptance, G9 review and G10 release remain in force.
 
 ```yaml
 human_approval:

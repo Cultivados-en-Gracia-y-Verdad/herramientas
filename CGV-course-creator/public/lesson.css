@@ -1,0 +1,23 @@
+*{box-sizing:border-box}html{font-size:21px;scroll-padding-top:4rem}body{margin:auto;color:#203337;background:#faf9f4;font:1rem/1.54 system-ui,sans-serif}main,header,nav{width:min(960px,92%);margin:auto}nav{display:flex;gap:.9rem;align-items:center;background:#faf9f4;position:sticky;top:0;padding:.7rem 0;border-bottom:1px solid #bccfc7;z-index:2;overflow:auto;white-space:nowrap}a{color:#12665b;text-decoration-thickness:1px;text-underline-offset:.18em}nav a,nav label,.eyebrow,small,footer{font:650 .81rem/1.45 system-ui;color:#12665b}nav label{margin-left:auto;cursor:pointer}input{accent-color:#155d52}body:has(#reading:checked) :is(.phrase,.study,.recap,.lex,.closing,.intro){display:none}
+header{padding-top:2.6rem}.book{font:700 3.75rem/1.05 Georgia;margin:.25rem 0 1.2rem}.eyebrow{text-transform:uppercase;letter-spacing:.1em}.lead{font:1.42rem/1.4 Georgia;max-width:34em}h1,h2,h3,h4,h5{line-height:1.26;text-wrap:pretty;break-after:avoid;break-inside:avoid}h1,.large{font:700 1.85rem/1.16 Georgia;border-top:3px solid #186657;padding-top:.6em;margin:1.7em 0 .6em}h2{font-size:1.3rem}h3{font-size:1.09rem;color:#425b57}h4,h5{font-size:1rem;color:#146455;margin:1.75rem 0 .5rem}p{margin:.48em 0 .75em;text-wrap:pretty;orphans:3;widows:3}i{font:italic 1.12em/1.4 Georgia}strong i{font-weight:bold}.ref{white-space:nowrap}.verse{background:#e7f0eb;border-left:4px solid #176656;padding:.65em 1em;margin:.25em 0 1.1em;font-size:1.09rem;break-inside:avoid;break-after:avoid}.phrase{margin:.9em 0 .62em calc(var(--d)*min(3vw,1.8rem));break-inside:avoid}.phrase>p{margin:0}.note{border-left:2px solid #be954f;padding:0 0 0 .9em;margin:.32em 0 .6em 1.2em;color:#384e52}.note i{font-size:1.05em}.sup{text-decoration:underline dotted #80877c;text-underline-offset:.18em}.study,.recap,.lex,.intro{margin:1.45em 0}.study,.lex{border:1px solid #bacdc6;border-radius:8px;padding:.85em 1em;break-inside:avoid}.pair{display:grid;grid-template-columns:3.4rem 1fr;align-items:baseline;border-bottom:1px solid #d7e2dc;padding:.35em 0}.pair:last-child{border:0}.recap{border-top:2px solid #b99655;padding:.85em 0}.recap p,.intro p,.closing p{break-inside:avoid}.recap .eyebrow,.study .eyebrow,.lex .eyebrow{break-after:avoid;margin-bottom:.55em}.lex{font-size:.92rem}.lex summary{cursor:pointer;padding:.2em 0}.lex code{color:#145d53;font-size:.93em}.lex div{margin:.28em 0}.toc a{display:block;text-decoration:none;padding:.36em 0;border-bottom:1px solid #d5dfda}.toc a.indent{padding-left:1.1em;color:#354c49}.toc a:hover{text-decoration:underline}.toc a b{margin-right:.5em}footer{padding:2rem 0;overflow-wrap:anywhere}summary:focus-visible,a:focus-visible{outline:3px solid #ba8738}
+@media(max-width:600px){html{font-size:18px}.book{font-size:3rem}.note{margin-left:.5rem}.large,h1{font-size:1.55rem}.study,.lex{padding:.68em}}
+@page{size:A4;margin:18mm 18mm 20mm;@bottom-left{content:'CGV    /    MANUAL DEL MAESTRO     ·     EN REVISIÓN';font:9pt Arial;color:#416462}@bottom-right{content:counter(page);font:10pt Arial}}
+@media print{html{font-size:13pt}body{background:white;print-color-adjust:exact}main,header{width:100%;padding:0}nav{display:none}h1,.closing,.toc{break-before:page}h1,.large{margin-top:0;font-size:1.64rem}.book{margin-top:1em}.toc a{padding:.35em 0}.toc a.indent{font-size:.93em}.note{line-height:1.4}.phrase{margin-left:calc(var(--d)*6mm)}.recap,.study,.lex{margin-block:1em}.recap{break-inside:avoid}.lex summary{list-style:none}footer{font-size:10pt}.intro{margin-top:2.2em}.intro p{margin-bottom:1.1em}}
+/* Teaching units stay with their evidence. */
+.term{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25em .65em;font-size:1.09em}
+.term .rmac,.term [lang=grc]{white-space:nowrap;hyphens:none;word-break:keep-all;overflow-wrap:normal}
+.term [lang=grc]{font:600 1.06em Georgia,serif}
+.term .rmac{color:#12665b;font-variant-numeric:tabular-nums}
+.lex{font-size:1rem;break-inside:auto}
+.lex article{break-inside:avoid;margin-top:.5em}
+.lex article+article{padding-top:.65em;border-top:1px solid #bacdc6}
+.lex article p{margin:.25em 0 .35em .9em}
+.study .ask{font-weight:650;margin:.5em 0}
+.study .why{margin:.72em 0 .15em}
+.note .note{font-size:.97em;border-left-color:#96bdb3;margin:.45em 0 .15em .8em}
+.note .note+.note{margin-top:.35em}
+@media print{.term .rmac{font-size:.95em}.lex article,.note{break-inside:avoid}.phrase:has(.note .note){break-inside:auto}.phrase>p{break-after:avoid}}
+.cross{font:600 .86rem system-ui;white-space:nowrap;color:#166258}
+.cross a{text-underline-offset:.12em}
+@media print{.cross{font-size:11pt}.cross a{text-decoration:none}}
+@media print{.closing{break-before:auto;break-inside:avoid}.closing .large{margin-top:1em}}

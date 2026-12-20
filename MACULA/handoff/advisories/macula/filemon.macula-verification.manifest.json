@@ -1,0 +1,64 @@
+{
+  "advisorySha256": "a4f7549cde47cb8ed7e4e4993ab118c9a23d437e34f9004e574fc28796d82776",
+  "approval": null,
+  "attribution": "MACULA Greek Linguistic Datasets, available at https://github.com/Clear-Bible/macula-greek/. © 2022–2024 Biblica, Inc. https://creativecommons.org/licenses/by/4.0/",
+  "binding": "8493cfb3c2ac89d41fe79f6ba0f4a7f4ba39a230560494ec82b4dfebe5f22813",
+  "blockingCases": 0,
+  "book": "filemon",
+  "cases": 23,
+  "checkedRevision": "37e6054430a0167508abc5d0cf2b514f654b777b",
+  "dataset": "macula-verification/filemon",
+  "evidenceSha256": "ef9575f6a7f47be1007079a505fb3fc1554845f21f5073a69e9404994a010de1",
+  "exclusions": [
+    {
+      "publishedCode": "RA----APN-",
+      "sourceCode": "T-NPN",
+      "structuredValue": "accusative",
+      "terminal": "1:12!7",
+      "unavailable": "case"
+    },
+    {
+      "publishedCode": "A-----APN-",
+      "sourceCode": "S-1SNPN",
+      "structuredValue": "accusative",
+      "terminal": "1:12!8",
+      "unavailable": "case"
+    },
+    {
+      "publishedCode": "N-----APN-",
+      "sourceCode": "N-NPN",
+      "structuredValue": "accusative",
+      "terminal": "1:12!9",
+      "unavailable": "case"
+    },
+    {
+      "publishedCode": "V-2AAS-S--",
+      "sourceCode": "V-PAS-2S",
+      "structuredValue": "aorist",
+      "terminal": "1:15!11",
+      "unavailable": "tense"
+    }
+  ],
+  "finished": true,
+  "generator": {
+    "sha256": "778f9c9d998115c6487b3f1c141c78b4fbd47e77a6ec649ffe508bc06dbd81bd",
+    "version": "1.0.0"
+  },
+  "grammarTransfer": false,
+  "lexicalCases": 19,
+  "license": "CC BY 4.0",
+  "manifestSha256": "625749eea633c8560fe797182f1885b7b25ea3df15148c17b7f4e6c21911268e",
+  "provenance": {
+    "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+    "dataset": "macula-greek/SBLGNT/lowfat",
+    "evidence": "SHA-256 of archived verification.json",
+    "publisher": "MACULA Advisory Desk",
+    "repository": "https://github.com/Cultivados-en-Gracia-y-Verdad/cgv-data",
+    "source": "Clear-Bible/macula-greek"
+  },
+  "schema": "macula-verification-manifest",
+  "schemaVersion": 1,
+  "scope": "LPF lexical advisory",
+  "status": "verified-with-limits",
+  "version": "1.0.0"
+}

@@ -21,27 +21,21 @@
 ### 3.1.1 What the text says: wording, structure, repeated terms, contrasts, connectives.
 ### 3.1.2 What the grammar is doing (where applicable): tense/aspect, mood, case relations, particles.
 ### 3.1.3 What the author is doing: purpose/move *as evidenced by textual markers*.
-## 3.2 Layer 2 — Internal Coherence (Allowed, Controlled)
-### 3.2.1 How the paragraph functions inside the immediate context (the surrounding flow).
-### 3.2.2 How the author develops the argument across the section.
-### 3.2.3 Limits: coherence claims must cite the nearest textual controls (connectives, summaries, re‑statements).
-## 3.3 Layer 3 — Theological Implication (Optional, Quarantined)
-### 3.3.1 Implications may be stated only after Layers 1–2 are complete.
-### 3.3.2 Implications must be explicitly labeled as implications.
-### 3.3.3 No implication may be taught as if it were the same thing as Layer 1 observation.
+## 3.2 Layer 2 — Development of thought (Required)
+Trace each expression in the sentence and surrounding discourse. Establish the relationship from the wording, grammatical dependencies, transitions, repetition and nearby context. Reintegrate dependent material before drawing conclusions about the unit.
+
+## 3.3 Layer 3 — Literary development and purpose (Required)
+Trace complete units through the book. Distinguish the author's stated purposes from contextual inferences and matters the text leaves open. A single governing thesis is never compulsory.
+
+Analyst-supplied theological implications are excluded everywhere, including labeled appendices. Preserve the author's own assertions, objections and tensions. No inferred doctrine, imported debate, externally supplied motive or harmonization may enter the teaching.
 
 # 4 Heading Discipline
-## 4.1 H1 — Macro “Doing” of the author (Experimental)
-### 4.1.1 H1 must be derived from the author’s discourse action and must be defensible from textual signals.
-### 4.1.2 H1 must not be a doctrinal conclusion.
-### 4.1.3 Stabilizing question: If the H1 were removed, would the paragraph still force the same reading?
-### 4.1.4 H1 is limited to H1 headers only (not applied as a method to H2–H6 at this stage).
-## 4.2 H2 — Paragraph information (Descriptive)
-### 4.2.1 H2 describes what the paragraph covers, not what we think it means.
-### 4.2.2 H2 should be bottom‑shelf: concrete, plain, and text‑traceable.
-## 4.3 H3–H6 — Text‑bound micro layers
-### 4.3.1 H3–H6 must remain anchored to the words and development shifts of the text.
-### 4.3.2 H3–H6 should “remember” H1 without being forced into it.
+## 4.1 H1 — Major movement
+Derive the heading from the author's evidenced development. Test whether the text supports the same reading without the heading.
+## 4.2 H2 — Local summary
+Represent the whole unit in plain language. Preserve its scope and qualifications.
+## 4.3 Subordinate structure
+Keep all subordinate headings grounded in actual expressions and shifts. Apply the registered presentation format. Never turn a deduction into an assertion, suppress tension or introduce theology at any level.
 
 # 5 Drift Tests (Required Audit)
 ## 5.1 Imported terminology test
@@ -62,6 +56,9 @@
 ## 6.2 Versioning
 ### 6.2.1 This constitution is a living document; changes must be logged with date, rationale, and examples.
 ## 6.3 Experimental methods
-### 6.3.1 Any experimental method (including H1 speech‑act framing) must list strengths, weaknesses, and known failure modes.
+### 6.3.1 Any experimental method must list strengths, weaknesses, and known failure modes.
 ### 6.3.2 Experimental methods may be limited in scope until validated by repeated use.
 
+
+## 6.4 Change record
+2026-12-19 · Course Creator adoption. Align the three layers with grammatical, discourse and literary observation to prevent interpretive drift. For example, show how a stated purpose qualifies a command and leave any unstated motive open. An H2 may summarize both statements without supplying a doctrine.

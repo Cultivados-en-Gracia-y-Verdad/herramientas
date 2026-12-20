@@ -278,6 +278,11 @@ def cmd_verify_g8(a):
         "--book", a.project,
         "--reports-dir", str(course / "reports"),
     ]
+    if s["gates"]["G1_COMPILE"].get("compiler_version") == "Course Creator 0.2 LPF":
+        lbf = REPOS / s["source"]["path"]
+        if not lbf.is_file() or checksum(lbf) != s["source"]["checksum"]:
+            raise SystemExit("Missing or changed registered LPF")
+        cmd.extend(["--course-title", s["project"]["title"]])
     if lbf:
         cmd.extend(["--lbf", str(lbf)])
     if blocks.is_file():

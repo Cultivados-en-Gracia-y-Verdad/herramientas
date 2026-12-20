@@ -1,9 +1,6 @@
 """One optional follow-up for failed lexical candidates, under the original combined budget."""
 import json
-import os
-import re
-import sys
-from getpass import getpass
+from openai_key import api_key
 from hashlib import sha256
 import review_filemon as ai
 from filemon_evidence import RULES
@@ -53,11 +50,7 @@ def load(data, provenance, live=False):
               f"Additional estimate USD {ai.estimate(body)/1e6:.4f}. Total estimate USD {total/1e6:.4f}.")
         if input("Type YES to send one follow-up or press Return to keep the local result. ") != "YES":
             return {}
-        key = os.getenv("OPENAI_API_KEY")
-        if not key:
-            ai.require(sys.stdin.isatty(), "Hidden key entry requires a terminal")
-            key = getpass("OpenAI API key (hidden) ")
-        ai.require(bool(re.fullmatch(r"[a-zA-Z0-9_-]+", key)), "Invalid key format")
+        key = api_key()
         folder.mkdir(mode=0o700)
         result = ai.submit(key, body)
         with saved.open("xb") as stream:

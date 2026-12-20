@@ -2,7 +2,53 @@
 
 **LPF is the standard. Align MACULA to LPF.** The published LPF text determines the passage, verse boundaries, Spanish wording, unit boundaries and reading order. Its published alignment determines the underlying TR1894 token identities for Filemón. MACULA supplies structural evidence only where a verified connection supports it.
 
-**Start here every session. Work on Filemón only.** The deliverable is a validated structural advisory and manifest for one book in `cgv-data`. The audit runs offline. Optional OpenAI gap review requires an explicit paid request. No server, Reader changes or course work.
+## Completion rule for every book
+
+A book is complete only when the same fetched `cgv-data/main` revision contains the exact advisory, advisory manifest and verification manifest, and the saved evidence replays with zero blockers. Documented exclusions remain unavailable for grammatical claims. A local review, prepared branch or published pair alone leaves the book incomplete.
+
+Use the same `Review-<book>.command` after each merge. The shared [book workflow](review_book.py) checks the pair, prepares the separate verification branch once eligible, and confirms all three files after its merge. A human pushes each branch and opens each pull request. Use `python3 -B review_book.py 3juan --check` with the desired ID for a publication check without paid requests or branch creation.
+
+The latest local completion record lives in `handoff/local-status/<book>.json`. Only `complete: true` at the checked revision establishes book completion. The inner review field `finished` concerns lexical review only. Never publish local status records. Every future NT or OT adapter must register with this workflow and pass the same checks before a book can be reported complete.
+
+## Active books
+
+[1 Juan](1juan-Verification.md) is the active book. Its local package remains pending independent review and publication.
+
+Filemón, 3 Juan, 2 Juan and [Judas](judas-Verification.md) have all three files published. See [Book-Queue.md](Book-Queue.md) for the remaining inventory.
+
+The 3 Juan native scope covers 1:1–15. Its LPF and TR verse file cover 1:1–14. The 11 closing Spanish units retain their published positions in 1:14, with separate native references to 1:15. The additive evidence fields `lpfScope` and `comparisonVerse` preserve the distinction. Two native gender-code conflicts remain unavailable for grammatical claims. The 2 Juan workflow reconstructs the original native pair and refuses any change to its terminals, groups, order, statistics or published linkage counts.
+
+The original v2 generator remains pinned for both Juan snapshots. The Judas adapter reconstructs its native advisory, verifies the capitalized LPF references and preserves the lemma disagreement at 1:7!8. It refuses unhandled splits, scope changes and unknown gaps. It verifies bridge totals without reconstructing TR word identities. Local verification exports use `exports/<book>/<advisory SHA-256>/`. Run the local tests with `python3 -B -m unittest -b test_john_books`.
+
+## OpenAI key setup
+
+Double-click [Edit-OpenAI-Key.command](Edit-OpenAI-Key.command) in Finder for Mac-only storage. Paste the key after `OPENAI_API_KEY=`, save as plain text and close. The editor opens `~/Library/Application Support/MACULA/.env` and preserves an existing key.
+
+The project also has a blank `.env` file. Git ignores it, but Nextcloud may sync it. Use only one location. Verification, review and retries read the shell environment first, then the Mac-only file, then the project file. An empty key falls back to a hidden terminal prompt. No restart or shell setup is needed. Saving a key does not authorize spending.
+
+## Required verification workflow for every book
+
+**Published and finished are separate states.** Start with Filemón as the real-data pilot. The [shared verification module](book_verification.py) has no fixed book, verse count or chapter count. Apply this sequence for each book, including future NT and OT adapters.
+
+1. Validate the pinned source, exact LPF spans and published links, complete terminal accounting, syntax, provenance and checksums. Stop on any structural failure.
+2. Generate the advisory and manifest. Pass their exact bytes, the validated evidence and morphology flags to `book_verification.packet`. The source adapter must supply the LPF rows, supplemental decisions, comparison verses, native index, words, spine and group paths. Preserve each language's features and native IDs. Do not apply Greek decoding to Hebrew. Real-data adapters cover Filemón, 3 Juan, 2 Juan and Judas. The multi-chapter adapter validates 1 Juan locally against all 105 published verses. See the [release prerequisites](1juan-Verification-Handoff.md).
+3. Run `book_verification.gate` before preparing a publisher branch. Each publisher calls it for its exact package. The verifier checks supplemental comparisons and decisions to leave gaps unlinked. Local code checks morphology before sending requests. Each batch contains up to 20 cases. It receives the LPF unit context, original-language evidence and proposed scope without the generating model's verdict or rationale. Existing published links remain the baseline. GPT does not independently retranslate every LPF word.
+4. Require complete case IDs, exact source excerpts, a reason and a supported verdict for each case. Disputed, insufficient, missing or malformed lexical results prevent completion. Uncontained source conflicts also block completion. Investigate the evidence, correct the source-specific decision if warranted and revalidate the new package. Do not rerun identical requests to seek a preferred answer. No GPT verdict grants human approval, creates a TR link or alters Scripture.
+5. Regenerate the pair, verify the two-path Git change and prepare a local branch. Only a human pushes and opens the PR. After merge, check the exact bytes and bound inputs on main again. Only then may `verification_state` record `finished: true` with a passing result for that release. Keep publication and verification as separate fields in the local ledger.
+
+6. Rerun the same review launcher after each merge to prepare and confirm the verification manifest. See [verification publication](handoff/README.md).
+
+### Filemón · published and verified with limits
+
+Double-click [Review-Filemon.command](Review-Filemon.command) to validate the release using saved receipts and open the evidence report.
+
+All 19 lexical decisions received supporting verdicts. See [Filemon-Source-Review.md](Filemon-Source-Review.md) for scope limits, including the inconsistent explanation for 1:21. The 23 saved responses include four morphology checks and two model disputes. Those verdicts remain visible separately from the lexical result. The original 309 complete LPF links were checked for identity and coverage.
+
+**Verified with limits** applies to lexical evidence only. For version 1 of the lexical extension, a case, gender or tense conflict can be isolated only if the original tag and structured value are preserved, the advisory prohibits grammar transfer, and no supplemental comparison targets the terminal. The ledger records each unavailable feature, both codes and the conflicting readings. Future fresh batches omit isolated morphology cases. An unresolved discrepancy involving a supplemental target still blocks completion. The report and [ledger](filemon-publication.json) are project-local. No published bytes changed.
+
+Verification responses stay under `.verification/<book>/<advisory SHA-256>/` and may sync with Nextcloud. Reuse requires the same book, advisory, manifest, model, instructions and batch contents. A failed or interrupted attempt blocks automatic resubmission. Check usage before investigating a failed request. The verification estimate limit is USD 0.15 for 1 Juan and USD 0.03 for every other book. Each limit covers the entire verification run, including cached batches. It does not limit account spending or cover earlier generation requests. Over-budget books stop before sending any new batch.
+
+Use `python3 -B verify_filemon.py` for offline checks against local origin/main. Reproduce the 46 offline tests with `python3 -B -m unittest -b test_openai_key test_book_verification test_audit_filemon test_review_filemon test_resolve_filemon test_publish_filemon test_verify_filemon`. Live model calls were simulated in the tests.
 
 ## Alignment direction and acceptance rule
 
@@ -19,10 +65,10 @@
 
 [Filemon-Resolution.md](exports/12d2f306a9918a138af5a3b242a64577be1863ed/Filemon-Resolution.md) summarizes the generated local advisory. All 328 units stay in LPF order. Ten units have machine-generated lexical comparisons involving nine native terminals. Nine gaps are explained without an extra link. Zero new canonical links are verified.
 
-Double-click [Review-Filemon.command](Review-Filemon.command) to build and check the local pair before any paid request. Press Return to keep the offline result. Type YES only to authorize the displayed request. If needed enter an OpenAI API key in the hidden terminal prompt. Never put a key in chat or the project. The Markdown summary opens locally or prints in Terminal.
+Local regeneration is separate from verification of the published release. The launcher above verifies the release.
 
 - [resolve_filemon.py](resolve_filemon.py) exports only the two JSON files under `exports/<revision>/<advisory SHA-256>/advisories/macula/`. A second build must match byte for byte. No publication is performed.
-- The publisher pair preserves v2 native structure, reader counts and unreviewed status. The optional `lpfEvidence` object uses its own schema `lpf-macula-evidence` version 1. It records LPF references, offsets, unit IDs, published coverage and evidence per gap. Original group and word attributes remain traceable. No supplement may supply a confirmed TR link, grammatical role or approval. Compatibility of this extension with publication tooling is unverified.
+- The publisher pair preserves v2 native structure, reader counts and unreviewed status. The optional `lpfEvidence` object uses its own schema `lpf-macula-evidence` version 1. It records LPF references, offsets, unit IDs, published coverage and evidence per gap. Original group and word attributes remain traceable. No supplement may supply a confirmed TR link, grammatical role or approval. The publication checks validate the extension. Reader behavior remains untested.
 - [filemon_evidence.py](filemon_evidence.py) contains explicit Filemón comparisons written for this snapshot. Unique source contexts, original glosses, lemmas, shared references and unlinked terminal identities are checked. The comparison choices themselves remain unreviewed. The original OpenAI response corroborated only “me” in 1:17. The other nine comparisons come from local rules.
 - [retry_filemon.py](retry_filemon.py) offers one optional follow-up for four rejected lexical findings. It sends only the selected gap details, Greek contexts and rejection reasons. The combined local estimate must remain below or equal to USD 0.03 at the configured rates. This estimate is not an account spending limit. A timeout never triggers an automatic payment. Saved responses under `.openai-review` are reused and may sync through Nextcloud. The follow-up has been tested offline only.
 - Run `python3 -B resolve_filemon.py` for a free local rebuild. Run `python3 -B -m unittest -b test_audit_filemon test_review_filemon test_resolve_filemon` for the 24 audit and resolution tests.
@@ -182,7 +228,7 @@ Keep the original alignment intact and read-only. Preserve textual differences, 
 
 **TR identity is a separate question.** The published Filemón alignment names 340 distinct canonical IDs. Splitting `bibles/TR1894/tr1894.txt` on whitespace yields 335 words, with counts differing in 1:1, 1:6, 1:11, 1:12, 1:18, 1:21 and 1:23. This limits independent reconstruction of TR word identities. It does not block validating native syntax. Any future proposal to extend the bridge requires separately verified TR token evidence and must stay outside confirmed published links.
 
-## 5. Produce exactly two publication files
+## 5. Publish the advisory pair, then its verification manifest
 
 - `advisories/macula/{book}.macula-advisory.json`
 - `advisories/macula/{book}.macula-advisory.manifest.json`
@@ -228,7 +274,8 @@ For Filemón’s pinned one-to-one bridge, distinguish partial from full units b
 - [ ] Test malformed input, byte changes, repeated words, verse boundaries, shared units and absent links. Regenerate deterministically and compare both output files byte for byte.
 - [ ] Verify the real `cgv-data` origin and fetch `origin/main`. Refuse dirty or stale inputs and existing branches. Never clean unrelated files to pass validation.
 - [ ] Use a separate temporary Git worktree based on that fetched commit. Verify that the commit changes exactly the two expected files and all protected bytes stay unchanged.
-- [ ] Stop with the branch, commit, push command and comparison URL. Never push or open a pull request automatically. Mark published only when both exact files are verified on `cgv-data/main`.
+- [ ] Stop with the branch, commit, push command and comparison URL. Never push or open a pull request automatically. Mark the pair published only when both exact files are verified on `cgv-data/main`.
+- [ ] Confirm the third file `advisories/macula/{book}.macula-verification.manifest.json` against the published pair and replayed review before marking the book complete.
 
 ## Boundaries for every session
 

@@ -1,3 +1,5 @@
+> **Existing Apocalipsis workflow example.** For Course Creator use [the adopted production standard](COURSE_CREATOR_STANDARD.md) and [workflow](WORKFLOW.md). This document does not govern that route.
+
 **How to start**
 
 **0. Test the symlinks first.** Open Cursor and type `@arquitecto`. This is the one unverified assumption in everything we built — Cursor's docs never say whether it follows symlinks. If nothing appears: `cp -R herramientas/CGV-curriculo/.cursor/agents/*.md ~/.cursor/agents/` and we go back to copies plus a sync step. Don't start the book until this answers.

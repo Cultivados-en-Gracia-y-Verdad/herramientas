@@ -211,6 +211,7 @@ def main() -> int:
     ap.add_argument("--manual", required=True, type=Path)
     ap.add_argument("--lbf", type=Path, help="LBF source md (enables coverage checks)")
     ap.add_argument("--book", default="libro")
+    ap.add_argument("--course-title")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
@@ -339,7 +340,12 @@ def main() -> int:
             findings.append(("empaquetado", f"{len(seq)} {label}"))
 
     # ------------------------------------------------- Scripture coverage
-    if args.lbf and args.lbf.is_file():
+    if args.course_title:
+        w("## Cobertura de Escritura")
+        w("")
+        w("La comparación literal por versículo y por frase se registra por separado en course-verification.txt durante G8. Este informe no acredita cobertura.")
+        w("")
+    elif args.lbf and args.lbf.is_file():
         verses = load_lbf(args.lbf)
         manual_words = Counter()
         for l in lines:
@@ -402,6 +408,9 @@ def main() -> int:
     non_scripture = [
         (l.n, l.text[:70]) for l in lines
         if l.is_scripture and not ITALIC.search(l.text)
+        and not (args.course_title and (
+            (l.marker == "####" and re.fullmatch(re.escape(args.course_title) + r" \d+:\d+", l.text))
+            or re.fullmatch(r"_«[^«»]+»_", l.text)))
         and (l.text.isupper() or ":" in l.text[:28])
         if l.in_student_body
     ]

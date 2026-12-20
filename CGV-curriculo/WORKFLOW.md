@@ -1,8 +1,8 @@
 # CGV Workflow Standard
 
-**Status:** Draft — foundational specification
+**Status:** Foundational specification · Course Creator amendments adopted 2026-12-19
 **Scope:** All CGV biblical translation, analysis, and manual-production projects
-**Version:** 0.2
+**Version:** 0.3
 
 ------
 
@@ -12,7 +12,7 @@ This document defines the canonical CGV production workflow.
 
 It governs the movement of a biblical book from source-language text through:
 
-**LBF Translation → Alignment → Reader Analysis → Observer Marking → Compiled Skeleton → Manual Architecture → Writing → Editing → Verification → Human Approval**
+**LPF Translation → Alignment → Observations (Course Creator or Reader/Observer) → Compiled Skeleton → Manual Architecture → Writing → Editing → Verification → Human Approval**
 
 Application-specific workflows may define detailed procedures for their own stage, but they may not silently weaken, bypass, or contradict this workflow.
 
@@ -46,7 +46,7 @@ The system must preserve an auditable chain from:
 
 ↓
 
-**Textual observation, analysis, and Observer marking**
+**Textual observation through either authorized route**
 
 ↓
 
@@ -113,9 +113,7 @@ LBF Spanish translation
         ↓
 Original-language ↔ LBF alignment
         ↓
-CGV Reader analysis
-        ↓
-Observer marking (progress JSON)
+Course Creator observation record OR Reader/Observer progress
         ↓
 Compiled Skeleton
         ↓
@@ -124,7 +122,7 @@ Manual architecture
 CGV Manual
 ```
 
-LBF is the declared Spanish biblical source for CGV manual production.
+La Palabra Fiel (LPF) is the sole Spanish Scripture source. LBF denotes its existing technical identifiers in published paths and contracts.
 
 The workflow must never silently substitute another Spanish Bible for LBF.
 
@@ -136,7 +134,7 @@ Every project must record, where applicable:
 - LBF translation revision;
 - alignment revision;
 - alignment validation status;
-- Reader revision;
+- observation route, revision, standard version and applicable MACULA publication identity;
 - skeleton revision;
 - architecture revision;
 - manual revision;
@@ -167,17 +165,13 @@ Return to:
 
 **cgv-translator**
 
-### Reader observation or clause-analysis problem
+### Observation or clause-analysis problem
 
-Return to:
-
-**cgv-reader**
+Return to the originating observation stage. Personal observations belong to Observer. Automated findings belong to Course Creator. A source defect returns to the publisher.
 
 ### Compiled Skeleton problem
 
-Return to:
-
-**cgv-reader / skeleton compilation process**
+Return to the compiler that produced the recorded skeleton.
 
 ### H1/H2/H3 or structural architecture problem
 
@@ -199,7 +193,7 @@ Return to:
 
 If an Editor discovers an alignment problem, the Editor does not repair the alignment.
 
-If Escriba disagrees with the Reader analysis, Escriba does not silently rewrite the analytical foundation.
+If Escriba disagrees with the observation record, Escriba does not silently rewrite the analytical foundation.
 
 If Architect detects a translation problem, Architect does not reinterpret the Spanish text to compensate for it.
 
@@ -240,7 +234,7 @@ cgv-MANAGER is the workflow authority.
 
 It does not translate the Bible.
 
-It does not perform Reader analysis.
+It does not perform observational analysis.
 
 It does not write the manual.
 
@@ -268,6 +262,10 @@ Agents must not infer project state from conversation history.
 cgv-MANAGER must maintain explicit state.
 
 ------
+
+## 6.2a Course Creator — automated production
+
+[COURSE_CREATOR_STANDARD.md](COURSE_CREATOR_STANDARD.md) v0.2 governs this separate route. It reads the same pinned publication, generates anchored observations, compiles the skeleton and coordinates the authorized production and independent review roles. It owns no Scripture, alignment, advisory or release state. Never require a personal Observer project. Store all course products under `curriculo/{NN.Curso}/`.
 
 ## 6.3 cgv-reader — Reader, Observer, Compiler
 
@@ -314,7 +312,7 @@ Architect determines:
 
 - H1 headings;
 - H2 headings;
-- H3 headings;
+- H3 headings where warranted;
 - section hierarchy;
 - major section boundaries;
 - sequence;
@@ -324,10 +322,10 @@ Architect determines:
   `architecture/{libro}-hierarchy-{span}.md` (governor edges, not verse cuts).
 
 Architect must work from the approved skeleton for book-level naming, and from the clause map
-when remapping a hearing H2. Student shape target: Apocalipsis 1:1–8
+when remapping a hearing H2. Existing hearing format only — Apocalipsis 1:1–8
 (`MANUAL_STANDARD` § *Production template*).
 
-Architect may not silently rewrite translation, alignment, or Reader analysis.
+Architect may not silently rewrite translation, alignment, or observational analysis.
 
 ------
 
@@ -342,7 +340,7 @@ Escriba receives:
 3. the approved Compiled Skeleton;
 4. the approved Manual Architecture (book-level) **and** the approved per-H2 hierarchy file when
    remapping a hearing unit;
-5. applicable manual specifications (`MANUAL_STANDARD` § *Production template*).
+5. registered presentation format under MANUAL_STANDARD §3.
 
 Escriba may:
 
@@ -353,7 +351,7 @@ Escriba may:
 - improve pedagogical clarity;
 - write transitions;
 - turn the approved structure into a coherent manual;
-- remap one H2 at a time onto an approved hierarchy (leave `=` frozen; footnotes in Apéndice D).
+- for existing hearing manuscripts, remap one H2 at a time onto an approved hierarchy (leave `=` frozen; footnotes in Apéndice D).
 
 Escriba may not silently invent new textual evidence or overwrite upstream analysis.
 Escriba may not invent event chronology from clause order, restore flechas/actor tallies, or
@@ -436,21 +434,21 @@ Versioned and approved translation/alignment package.
 
 ↓
 
-## Artifact 3 — Reader Project
+## Artifact 3 — Observation record
 
-Reader analysis performed against the approved LBF Book.
+Course Creator observations or Reader/Observer progress bound to the approved publication.
 
 ↓
 
 ## Artifact 4 — Compiled Skeleton
 
-Versioned compiled representation of the approved Reader analysis.
+Versioned compiled representation of the approved observation record.
 
 ↓
 
 ## Artifact 5 — Manual Architecture
 
-Approved H1/H2/H3 structure and associated architectural decisions.
+Reviewed headings and textual units in the registered format and associated architectural decisions.
 
 ↓
 
@@ -488,10 +486,9 @@ work; STATE_MODEL names the machine.
 ```text
 cgv-translator          LBF translation + alignment            G0_ALIGNMENT
         ↓
-Reader                  reading and observation
-Observer                clause marking → progress JSON
-  (Jason assists the human; it is not a workflow stage)
-Compiler                Compiled Skeleton                      G1_COMPILE
+Course Creator          automated observations
+  OR Reader/Observer    personal progress (Jason may assist)
+Controlled compilation  Compiled Skeleton                      G1_COMPILE
         ↓
 verification            mechanical                             G2_MECHANICAL
                         textual                                G3_TEXTUAL
@@ -617,7 +614,7 @@ The resulting export becomes the:
 
 `G0_ALIGNMENT` is mandatory.
 
-No Reader project may begin from an unapproved source package.
+No production route may begin from an unapproved source package.
 
 It must establish, as applicable:
 
@@ -674,47 +671,24 @@ Manager does not repair the translator artifact.
 
 ------
 
-# 13. Phase 3 — Reader Analysis
+# 13. Phase 3 — Observation
 
-**System:** cgv-reader
+Record the route and applicable standard in the course specification. Use only the approved source registered with Manager. Keep observations under `observation/` with source IDs, references, revisions and evidence.
 
-cgv-reader must import the exact approved LBF artifact registered by cgv-MANAGER.
+- **Course Creator** follows §§3–6 of its standard. Inspect sources and limits, account for the complete text, trace grammatical connections, discourse and whole-book development. A separate reviewer must test the observation record before it is accepted for downstream use. Record deficiencies, restrictions and any required decisions.
+- **Reader/Observer** retains its human progress JSON and controlled Compiler export. Treat imported observations as evidence to check. Never require a separate user session to duplicate automated work.
 
-Reader analysis then proceeds according to the Reader methodology.
-
-The detailed procedure belongs in the Reader and Observer application documentation. What the
-workflow requires of it is stated here and in `cgv_hermeneutical_constitution_draft.md` §3.1.
-
-Reader analysis may include:
-
-- finite verbs;
-- clause identification;
-- actors;
-- actions;
-- relationships;
-- movement;
-- tension;
-- repetition;
-- contrast;
-- progression;
-- structural relationships;
-- other approved observational categories.
-
-Reader observations should remain attached to their textual locations and source evidence wherever possible.
-
-The Reader's purpose is not to create an attractive manual outline.
-
-The purpose is to expose the structure and movement present in the text.
+Both routes preserve corrections at their origin. The Translator retains source authority. Automated work never silently edits personal progress.
 
 ------
 
 # 14. Skeleton Compilation
 
-After required Reader work is complete, the Reader project is compiled into the:
+Compile the accepted observation record into the:
 
 **Compiled Skeleton**
 
-Compilation is a controlled transformation of approved Reader data.
+Compilation is a controlled transformation of approved observation data.
 
 It is not an opportunity for the compiler to invent analysis.
 
@@ -722,7 +696,7 @@ The generated skeleton must record:
 
 - LBF source revision;
 - alignment revision;
-- Reader project revision;
+- observation route, applicable standard and input revision/checksum;
 - compiler/tool version where applicable;
 - generation identity;
 - generation date/time;
@@ -748,16 +722,14 @@ Validation may include:
 
 ### Textual / analytical
 
-- correct representation of Reader observations;
+- correct representation of the observation record;
 - preservation of relevant clause relationships;
 - actors/actions represented correctly;
 - no unexplained loss during compilation;
 - no invented observations;
 - appropriate linkage to source locations.
 
-After approval:
-
-`G1_COMPILE = PASS` · `G2_MECHANICAL = PASS`
+Record compilation at G1 and mechanical evidence at G2. Require the G3 textual reading and G4 specialist checks before G5. G1 alone records no judgment of content.
 
 ------
 
@@ -775,7 +747,7 @@ unit named in the text's own marker vocabulary, what each unit says, and the cla
 warrant it. This is Constitution Layer 3 and it is what makes ROOTS' *¿Respeta el género?*
 answerable.
 
-The user approves it into `{NN.Curso}/blocks.md`. Arquitecto proposes; it never writes the file.
+For Course Creator, Arquitecto proposes the inventory. An independent reader reviews the boundaries, evidence, completeness and unresolved tensions alongside mechanical checks. After agreement the production coordinator records the reviewed revision in `{NN.Curso}/blocks.md` with proposal, verifier and evidence identities. The proposer cannot approve or promote its own work. Escalate only unresolved material decisions or separately required approvals. The personal Observer route retains human adoption of its inventory.
 
 ### Then — the architecture
 
@@ -783,16 +755,16 @@ Architect establishes:
 
 - H1;
 - H2;
-- H3;
+- H3 where warranted and H4 presentation according to the selected format;
 - hierarchy;
 - section boundaries;
 - progression;
 - approved architectural relationships.
 
 The architecture must be defensible from the skeleton **and from the approved block inventory**.
-A heading boundary that cuts a block means one of the two is wrong; Arquitecto says which.
+Review boundaries against the inventory. Resolve a conflicting cut from the text or record the unresolved decision before adopting the outline.
 
-**Hearing remaps (production):** for each H2 being rewritten to the production template, Arquitecto
+**Existing hearing-format remaps only:** for each H2 being rewritten to the production template, Arquitecto
 also emits `architecture/{libro}-hierarchy-{span}.md` from `reports/clause-map-{span}.md`
 (governor edges). That file must be human-approved before Escriba remaps the unit. Model look:
 Apocalipsis 1:1–8. Work one H2 at a time — do not invent every span’s hierarchy before writing.
@@ -809,7 +781,7 @@ Output:
 
 # 17. G5_ARCHITECTURE — Architecture Approval
 
-Architecture must be reviewed before writing begins.
+Architecture must be reviewed before writing begins. Course Creator requires independent review of the hierarchy and telos against the complete observation record, verified skeleton and block inventory. Record the reviewed revision and findings. Routine adoption needs no human sign-off on this route. Preserve genuine textual uncertainty. Required human decisions under Course Creator §§7 and 13 remain binding.
 
 The review asks whether:
 
@@ -834,6 +806,8 @@ After approval:
 
 **Agent:** Escriba
 
+For Course Creator use §§7–10 of its standard. Record both the cross-reference evidence and its authorization. Keep rejected comparisons outside teaching material.
+
 Escriba writes the manual using only approved inputs.
 
 Required inputs include:
@@ -844,14 +818,13 @@ Required inputs include:
 - approved Manual Architecture;
 - **for each hearing H2 remap:** approved `architecture/{libro}-hierarchy-{span}.md` from the
   clause map;
-- applicable manual specification (`MANUAL_STANDARD` § *Production template* — Apocalipsis 1:1–8
-  is the locked student shape).
+- applicable manual specification and registered format under MANUAL_STANDARD §3.
 
 The block inventory is not optional context. If the book has a series, the manual must let the
 student see it — named in the book's own vocabulary, with its count. An inventory that reaches
 no student-facing page has not been used.
 
-Escriba remaps **one H2 at a time** onto the approved hierarchy: leave `=` frozen; Spanish-only
+In the existing hearing format, Escriba remaps **one H2 at a time** onto the approved hierarchy: leave `=` frozen; Spanish-only
 outline; `>` carries meaning + Greek + `[^…]`; footnote definitions only in Apéndice D; no
 flechas; no actor tallies; discourse order ≠ event chronology.
 
@@ -860,13 +833,13 @@ Escriba may develop the material into readable, teachable prose.
 However, the distinction must remain clear between:
 
 - what the text directly establishes;
-- what Reader analysis observes;
+- what the observation record supports;
 - what Architect structurally concludes;
-- what the manual explains or interprets.
+- what the manual explains and what remains undetermined.
 
 When uncertainty occurs, Escriba must record it instead of silently solving an upstream problem.
 
-Suggested issue classes include:
+Use STATE_MODEL §14 for findings. The following are descriptive routing examples only. Historical and theological review identifies potential drift and never authorizes imported teaching.
 
 ```text
 TEXT_QUESTION
@@ -961,6 +934,8 @@ Final verification is a **mechanical stream first**, then classification of anyt
 
 Contract: `contracts/SPEAKER_HEARING_CONTRACT.md`.
 
+For Course Creator, require the independent audits in §12 of its standard on the same revision, including omissions and sufficiency. Keep incompatible tooling visible as a blocker. An aggregate script result cannot substitute for this evidence.
+
 Specialist / lexical / historical findings that remain open are classified here as evidence for
 G9 — they do not replace the mechanical FAIL. Verification does not authorize silent rewriting.
 
@@ -995,7 +970,7 @@ Requires competent Hebrew, Aramaic, Greek, Spanish, or other relevant language j
 
 ## Historical
 
-Requires appropriate historical evidence and specialist judgment.
+For Course Creator, check any historical assertion against authorized Scripture. Remove external reconstruction. A specialist may identify drift but cannot introduce an outside source.
 
 ## Interpretive
 
@@ -1003,7 +978,9 @@ Requires distinction between:
 
 - what the text states;
 - what follows from the text;
-- what the CGV framework proposes.
+- what remains undetermined.
+
+Exclude any addition supplied by the framework itself.
 
 ## Architectural / telos
 
@@ -1070,7 +1047,7 @@ Protected content includes, where applicable:
 
 - approved LBF Scripture;
 - approved alignment;
-- Reader observations;
+- observations from the recorded production route;
 - clause identifiers;
 - approved skeleton;
 - approved architectural decisions;
@@ -1180,7 +1157,7 @@ Architecture section
         ↓
 Skeleton unit
         ↓
-Reader observation
+Observation record
         ↓
 LBF text
         ↓
@@ -1208,7 +1185,8 @@ A CGV manual is **DONE** only when:
 -  required translation validation passed;
 -  required alignment validation passed;
 -  approved translator artifact was registered;
--  Reader work was performed against the approved source;
+-  the recorded observation route used the approved source;
+-  Course Creator projects satisfy §§12–16 of the adopted standard, including adequate explanation, required comparison approvals and independent review;
 -  Compiled Skeleton was generated;
 -  Skeleton validation passed;
 -  Skeleton was approved;

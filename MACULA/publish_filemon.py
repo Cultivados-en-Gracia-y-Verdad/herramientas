@@ -92,7 +92,7 @@ def check_delta(repo, tree, pair):
                 a.git(repo, "cat-file", "blob", tree + ":" + name) == pair[name], "staged bytes")
 
 
-def prepare():
+def prepare(*, verify_live=False):
     if not REPO.exists():
         REPO.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["git", "clone", "--no-checkout", "--filter=blob:none", "--single-branch",
@@ -106,6 +106,9 @@ def prepare():
     a.DATA = REPO
     pair = r.build()
     validate_release(pair)
+    from verify_filemon import verification_input
+    from book_verification import gate
+    gate(verification_input(pair, a.REV), live=verify_live)
     branch = "macula/filemon-" + r.digest(pair[a.ADV])[:12]
     current(REPO, branch)
     r.export()
@@ -158,4 +161,4 @@ The branch is local. Publication requires both exact files on main.
 
 
 if __name__ == "__main__":
-    prepare()
+    prepare(verify_live=True)

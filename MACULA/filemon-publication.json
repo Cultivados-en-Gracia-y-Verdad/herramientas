@@ -8,5 +8,100 @@
     "advisories/macula/filemon.macula-advisory.json": "a4f7549cde47cb8ed7e4e4993ab118c9a23d437e34f9004e574fc28796d82776",
     "advisories/macula/filemon.macula-advisory.manifest.json": "625749eea633c8560fe797182f1885b7b25ea3df15148c17b7f4e6c21911268e"
   },
-  "status": "published"
+  "status": "published",
+  "verification": {
+    "blockingCases": [],
+    "checkedRevision": "37e6054430a0167508abc5d0cf2b514f654b777b",
+    "finished": true,
+    "gpt": {
+      "advisory": "a4f7549cde47cb8ed7e4e4993ab118c9a23d437e34f9004e574fc28796d82776",
+      "binding": "8493cfb3c2ac89d41fe79f6ba0f4a7f4ba39a230560494ec82b4dfebe5f22813",
+      "cases": 23,
+      "estimatedMicroUSD": 19811,
+      "manifest": "625749eea633c8560fe797182f1885b7b25ea3df15148c17b7f4e6c21911268e",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "open": [
+        "morph/1:12!8/case",
+        "morph/1:15!11/tense"
+      ],
+      "questionVersion": 2,
+      "requests": [
+        "8f8b77438c1dea555d91488fcea2513f9754fdf8c03924bc011910fcd6fa9d7c",
+        "0142176dddfe728c40286bc041e476a149e715d6748c6e20349f65f0a44f1387"
+      ],
+      "status": "open"
+    },
+    "localFlags": [
+      "5:14",
+      "6:1",
+      "10:13",
+      "17:8",
+      "17:10",
+      "20:11",
+      "22:1"
+    ],
+    "morphologyFlags": [
+      "1:12!7",
+      "1:12!8",
+      "1:12!9",
+      "1:15!11"
+    ],
+    "pendingUnits": [],
+    "report": "Filemon-Verification.md",
+    "reportSha256": "23e60ec35b50099299da44be1dd82e0b02bdecf8c21e6c5bdac635b365f7cac2",
+    "scope": "LPF lexical advisory",
+    "sourceConflicts": [
+      "morph/1:12!7/case",
+      "morph/1:12!8/case",
+      "morph/1:12!9/case",
+      "morph/1:15!11/tense"
+    ],
+    "status": "verified-with-limits",
+    "unavailableFeatures": {
+      "morph/1:12!7/case": {
+        "discrepancy": "case nominative \u2192 accusative",
+        "publishedCode": "RA----APN-",
+        "sourceCode": "T-NPN",
+        "structuredValue": "accusative",
+        "terminal": "1:12!7",
+        "unavailable": "case",
+        "units": [
+          "mis"
+        ]
+      },
+      "morph/1:12!8/case": {
+        "discrepancy": "case nominative \u2192 accusative",
+        "publishedCode": "A-----APN-",
+        "sourceCode": "S-1SNPN",
+        "structuredValue": "accusative",
+        "terminal": "1:12!8",
+        "unavailable": "case",
+        "units": [
+          "mis"
+        ]
+      },
+      "morph/1:12!9/case": {
+        "discrepancy": "case nominative \u2192 accusative",
+        "publishedCode": "N-----APN-",
+        "sourceCode": "N-NPN",
+        "structuredValue": "accusative",
+        "terminal": "1:12!9",
+        "unavailable": "case",
+        "units": [
+          "entra\u00f1as"
+        ]
+      },
+      "morph/1:15!11/tense": {
+        "discrepancy": "tense present \u2192 aorist",
+        "publishedCode": "V-2AAS-S--",
+        "sourceCode": "V-PAS-2S",
+        "structuredValue": "aorist",
+        "terminal": "1:15!11",
+        "unavailable": "tense",
+        "units": [
+          "tuvieras"
+        ]
+      }
+    }
+  }
 }

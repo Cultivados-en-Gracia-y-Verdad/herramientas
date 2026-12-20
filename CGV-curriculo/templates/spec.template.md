@@ -1,9 +1,14 @@
 # {Libro} — manual specification
 
-Book-specific. Universal rules live in [`WORKFLOW.md`](../CGV-curriculo/WORKFLOW.md) and are not
+Book-specific. Universal rules live in `herramientas/CGV-curriculo/WORKFLOW.md` and are not
 repeated here. Literary units live in [`blocks.md`](blocks.md).
 
 **Status: DRAFT.** Not released.
+
+**Production route:** {Course Creator or personal Reader/Observer}
+**Applicable standard and revision:** {document, version and checksum}
+**Presentation format:** {verse-first Course Creator or existing Compiler/hearing}
+**Independent review records:** {references and reviewed revisions}
 
 ---
 
@@ -14,13 +19,16 @@ repeated here. Literary units live in [`blocks.md`](blocks.md).
 | **Gate surface (student manual)** | `manual/manual.md` |
 | Legacy workshop (inventory only, if kept) | `manual/{libro}-manual.md`, `manual/{libro}-manual-editor.md` |
 | Manual (assembled / Presenter) | `slides/manual.md` |
-| LBF Spanish text | |
+| Approved LPF Spanish text (LBF path) | {cgv-data commit, path and SHA-256} |
+| Original source and morphology | {edition, publication and coverage} |
+| MACULA advisory and manifest | {identity, checksums, coverage and withheld claims} |
 | Alignment | |
-| Observer progress | `observation/{libro}-progress-filled.json` |
+| Automated observation record, development map and review, when applicable | `observation/` and `reports/` |
+| Personal Observer progress, when applicable | `observation/{libro}-progress-filled.json` |
 | Compiler skeleton | `skeleton/{libro}-manual-skeleton.md` |
 | Editorial notes (not student content) | `reports/{libro}-editorial-notes.md` |
 
-Spine: **{OSHB / SBLGNT}**. Alignment: {hand / machine, chapter range}.
+Designated source: **{edition and revision}**. Distinguish any different native advisory edition. Alignment: {hand / machine, chapter range}.
 
 **Verify verbs against the alignment, never against the LBF prose.** LBF renders one root several
 different ways; the alignment is what maps a source token to its Spanish surface.
@@ -65,11 +73,10 @@ text's own marker.
 
 What the pipeline does differently here, and why. Examples of the kind of thing that belongs:
 
-- Whether Observer supplies a telos candidate at all, and what stands in for it if not.
+- Which purposes are stated, reasonably supported or undetermined.
 - Pipeline leakage from the other testament (Greek connector appendices on a Hebrew book, and the
   reverse). Report the leak once; do not treat each instance as a finding.
-- Expected H3 density and whether density is breakage or the dense trunk.
-- Whether an H3 is a candidate turn or an obligatory boundary here.
+- Evidence for any H3 subdivision. Omit H3 where the text requires no subdivision.
 
 ---
 

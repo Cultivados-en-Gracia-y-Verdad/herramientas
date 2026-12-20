@@ -50,6 +50,7 @@ def main() -> int:
     ap.add_argument("--blocks", type=Path)
     ap.add_argument("--book", default="libro")
     ap.add_argument("--reports-dir", type=Path)
+    ap.add_argument("--course-title", help="Registered verse-first Course Creator title")
     args = ap.parse_args()
 
     if not args.manual.is_file():
@@ -92,12 +93,24 @@ def main() -> int:
     ]
     if args.lbf and args.lbf.is_file():
         cmd.extend(["--lbf", str(args.lbf)])
+    if args.course_title:
+        cmd.extend(["--course-title", args.course_title])
     r2 = subprocess.run(cmd)
     print(f"{'PASS' if r2.returncode == 0 else 'FAIL'}  Manual checks (evidence)")
     results.append(("manual-checks", r2.returncode == 0))
 
-    # 3) Context quotes
-    if args.lbf and args.lbf.is_file():
+    # 3) Context quotes. Course Creator quotes the whole verse after H4.
+    if args.course_title:
+        if not args.lbf or not args.blocks or not args.blocks.is_file() or "NOT STARTED" in args.blocks.read_text():
+            print("Missing Course Creator source or blocks")
+            return 1
+        r3 = subprocess.run(["node", str(HERE.parents[1] / "CGV-course-creator" / "verify-course.mjs"),
+                             args.book, str(args.manual), str(args.lbf), args.course_title],
+                            capture_output=True, text=True)
+        print(r3.stdout, r3.stderr)
+        (reports / "course-verification.txt").write_text(r3.stdout + r3.stderr)
+        results.append(("verse-first", r3.returncode == 0))
+    elif args.lbf and args.lbf.is_file():
         r3 = subprocess.run(
             [
                 sys.executable,

@@ -1,3 +1,5 @@
+> **Historical study notes.** For Course Creator use [the adopted production standard](COURSE_CREATOR_STANDARD.md) and [workflow](WORKFLOW.md). This document does not govern that route.
+
 # Reglas del Estudio Bíblico
 
 ## Base Textual

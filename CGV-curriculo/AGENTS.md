@@ -6,15 +6,15 @@ This repo holds the **method**. The products live in `curriculo/`, one folder pe
 
 ## Read before acting
 
-Three documents, three altitudes. Each owns its rules; none repeats another.
+Read [DOCUMENT_MAP.md](DOCUMENT_MAP.md) first. For Course Creator read [COURSE_CREATOR_STANDARD.md](COURSE_CREATOR_STANDARD.md) v0.2, adopted 2026-12-19. The existing Cursor role instructions for personal Observer projects and hearing remaps do not impose that route on Course Creator. No agent may expand its own clearance.
 
 1. **`cgv_hermeneutical_constitution_draft.md`** — *why, and what may never happen.* The
    non-negotiables, the three observation layers, the drift tests, genre.
-2. **`WORKFLOW.md`** — *what must happen, in what order, with what evidence.* Phases, gates,
-   artifact chain, state model, provenance, ownership, definition of done.
+2. **`WORKFLOW.md`** — *what must happen, in what order, with what evidence.* Phases,
+   artifact chain, ownership and definition of done. `STATE_MODEL.md` owns gates, state and provenance.
 3. **`MANUAL_STANDARD.md`** — *how a manual is built.* Markers, hierarchy, commentary, slides,
-   content standard, **production template** (Apocalipsis 1:1–8 is the locked student shape),
-   report protocol, model tiering.
+   content standard, presentation formats,
+   report protocol and clearance. See `config/models.yaml` for model tiers.
 
 Then, for the book in hand:
 
@@ -36,6 +36,7 @@ herramientas/CGV-curriculo/       the method — never book-specific
   .cursor/agents/                 Arquitecto · Escriba · Editor
   .cursor/commands/               /estructura /manual /intro /editor
   .cursor/skills/                 cgv-manual-writer · -structure-architect · -manual-editor
+  COURSE_CREATOR_STANDARD.md      automated curriculum production
   WORKFLOW.md                     governance: phases, gates, provenance
   MANUAL_STANDARD.md              production: markers, hierarchy, content
   STATE_MODEL.md                  the state machine
@@ -48,7 +49,7 @@ herramientas/CGV-curriculo/       the method — never book-specific
 curriculo/NN.Curso/               the products — everything a stage emits
   manifest.json                   course entry (Presenter reads slides/manual.md)
   spec.md  blocks.md  state.yaml  book specification · units · workflow state
-  observation/                    Observer + Jason: progress JSON, clause IDs
+  observation/                    automated observations or personal progress, clause IDs
   skeleton/                       Compiler export
   architecture/                   Arquitecto: blocks, hierarchy-{span}, outline
   manual/                         gate surface (`manual.md`) + legacy workshop drafts
@@ -72,6 +73,7 @@ Edit the files there, never through the symlink path, and never make a second co
 
 Repository ownership says **where the fix goes**, not that the current coding agent must stop.
 
+- Automated observation defects return to Course Creator.
 - Observer data or a human clause judgment is repaired in Observer and exported once.
 - Reader, Observer, or Compiler application defects are repaired in the `cgv-reader` source,
   with a regression test when practical.

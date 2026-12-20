@@ -1,0 +1,18 @@
+{
+  "name": "cgv-course-creator",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs isolation.test.mjs explanation.test.mjs consistency.test.mjs lesson.test.mjs",
+    "audit:plan": "node audit-filemon.mjs --offline",
+    "pilot:check": "node run-pilot.mjs --check",
+    "pilot:filemon": "node run-pilot.mjs --filemon",
+    "inspect:sources": "node inspect.mjs",
+    "preview:check": "node lesson-check.mjs"
+  }
+}

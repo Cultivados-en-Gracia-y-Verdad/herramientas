@@ -4,9 +4,12 @@ The literary-unit layer. Constitution Layer 3 (*paragraph movement*) at book sca
 author actually made, the evidence for each boundary, and the series they belong to.
 
 **This is observation, not architecture.** A block boundary is defensible from the text the same way
-a finite verb is. Arquitecto reads this file; it does not write it.
+a finite verb is. Arquitecto proposes the inventory and cannot promote its own proposal. Follow WORKFLOW §§16–17 for the registered route.
 
-**Approved by:** {human} · **Date:** {date} · **Against skeleton:** {file · revision}
+**Proposed by:** {identity} · **Reviewed independently by:** {identity and report}
+**Recorded by:** {coordinator after independent clearance or human on the personal route}
+**Required human decisions:** {evidence or not applicable}
+**Date:** {date} · **Against skeleton:** {file, revision and checksum}
 
 ---
 
@@ -21,8 +24,7 @@ State the count. A series with eight members and no stated count is a scheme the
 
 ## Inventory
 
-Repeat one block per unit, in document order. The blocks must **tile the book** — each ends the
-verse before the next begins, the last reaches the final verse.
+Repeat one block per unit, in document order. The blocks must **tile the book** — each ends immediately before the next begins, without omission or overlap. Record precise spans for boundaries inside a verse. The last reaches the end of the book.
 
 ### {ref} — {form named in the text's own vocabulary} {n de N, if in a series}
 

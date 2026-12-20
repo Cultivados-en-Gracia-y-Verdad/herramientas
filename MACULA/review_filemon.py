@@ -1,10 +1,9 @@
 """Optional, metered OpenAI gap review. Never writes an advisory or modifies alignment."""
 import argparse
-from getpass import getpass
+from openai_key import api_key
 from hashlib import sha256
 from http.client import HTTPSConnection
 import json
-import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -203,11 +202,7 @@ def run(live=False, directory=CACHE):
     print("Send Spanish gap labels, Greek context and token keys to OpenAI? No automatic retries.")
     if input("Type YES to spend up to the estimated limit, or press Return to cancel. ") != "YES":
         return
-    key = os.getenv("OPENAI_API_KEY")
-    if not key:
-        require(sys.stdin.isatty(), "A terminal is required for hidden key entry")
-        key = getpass("OpenAI API key (hidden, for this run only) ")
-    require(bool(re.fullmatch(r"[a-zA-Z0-9_-]+", key)), "Invalid key format")
+    key = api_key()
     directory.mkdir(mode=0o700, exist_ok=True)
     folder.mkdir(mode=0o700)  # Atomic reservation persists even after timeout or interruption.
     response = submit(key, body)

@@ -4,6 +4,10 @@
 **Gates:** `G7_EDITORIAL` · `G8_FINAL_VERIFY`  
 **Script:** `scripts/verify-speaker-hearing.py`
 
+## Course Creator applicability
+
+The commands below cover the existing hearing format. For Course Creator, retain the speaker, attribution, sequencing and verification obligations under MANUAL_STANDARD §3 and COURSE_CREATOR_STANDARD §12. A legacy marker or density test cannot establish adequate explanation in the verse-first format. Keep missing compatible verification visible as a blocker. A mechanical result never certifies the independent reading.
+
 ## Core rule
 
 **Speaker attribution and hearing-apparatus defects that a machine can detect must
